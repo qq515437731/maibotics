@@ -1,0 +1,1500 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="众涛智能 Maibotics 商城：在线选购全尺寸人形机器人、半尺寸人形机器人、轮式双臂机器人、四足机器人、商用清洁机器人、灵巧手与数采设备，通过邮件咨询下单，支持全球送达。" />
+<link rel="icon" href="data:," />
+<title>众涛智能 Maibotics 商城</title>
+<style>
+:root {
+--bg: #f6f6f8;
+--bg-soft: #ececf1;
+--surface: #ffffff;
+--surface-2: #f0f0f4;
+--ink: #17171d;
+--ink-2: #4c4c58;
+--ink-3: #83838f;
+--line: #dddde4;
+--accent: #7c3aed;
+--accent-strong: #6d28d9;
+--accent-ink: #ffffff;
+--hero-ink: #f4f2fa;
+--chip-bg: #ffffff;
+--shadow: 0 10px 30px rgba(23, 18, 48, 0.10);
+--radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+:root {
+--bg: #0c0c11;
+--bg-soft: #121218;
+--surface: #16161e;
+--surface-2: #1d1d27;
+--ink: #f2f1f7;
+--ink-2: #b9b7c6;
+--ink-3: #83818f;
+--line: #2a2a36;
+--accent: #a78bfa;
+--accent-strong: #8b5cf6;
+--accent-ink: #17102b;
+--chip-bg: #16161e;
+--shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+margin: 0;
+background: var(--bg);
+color: var(--ink);
+font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+line-height: 1.6;
+-webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]), textarea { min-height: 2.25rem; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* ---------- header ---------- */
+header.site {
+position: sticky; top: 0; z-index: 40;
+background: color-mix(in srgb, var(--bg) 88%, transparent);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid var(--line);
+}
+.site-inner { display: flex; align-items: center; gap: 16px; height: 60px; }
+.brand { text-decoration: none; line-height: 1.15; flex-shrink: 0; }
+.brand .b-zh { font-size: 17px; font-weight: 700; letter-spacing: 0.04em; }
+.brand .b-en { font-size: 11px; font-weight: 600; letter-spacing: 0.22em; color: var(--accent); text-transform: uppercase; }
+nav.main { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+nav.main::-webkit-scrollbar { display: none; }
+nav.main a {
+text-decoration: none; font-size: 14px; color: var(--ink-2);
+padding: 9px 12px; border-radius: 8px; white-space: nowrap;
+display: inline-flex; align-items: center; min-height: 36px;
+}
+nav.main a:hover { color: var(--ink); background: var(--surface-2); }
+/* language switcher — same component as the main site */
+.lang-switch { display: flex; border: 1px solid var(--line); flex-shrink: 0; }
+.lang-switch button {
+background: transparent; border: 0; color: var(--ink-3); font-size: 13px; font-weight: 700;
+padding: 8px 11px; min-height: 2.25rem; cursor: pointer; font-family: inherit;
+}
+.lang-switch button:hover { color: var(--ink); }
+.lang-switch button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.head-cta {
+flex-shrink: 0; text-decoration: none; font-size: 14px; font-weight: 600;
+background: var(--accent); color: var(--accent-ink);
+padding: 9px 16px; border-radius: 999px; min-height: 36px;
+display: inline-flex; align-items: center;
+}
+.head-cta:hover { background: var(--accent-strong); }
+@media (max-width: 720px) {
+nav.main { display: none; }
+.lang-switch { margin-left: auto; }
+.lang-switch button { padding: 8px 7px; font-size: 12px; white-space: nowrap; }
+.head-cta { padding: 9px 12px; }
+}
+
+/* ---------- hero ---------- */
+.hero { position: relative; background: #0a0a10; color: var(--hero-ink); overflow: hidden; }
+.hero img.bg { width: 100%; height: min(560px, 62vh); object-fit: cover; object-position: center 30%; opacity: 0.92; }
+.hero .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,8,14,0.25) 0%, rgba(8,8,14,0.05) 40%, rgba(8,8,14,0.78) 100%); }
+.hero-copy { position: absolute; inset: auto 0 0 0; padding-bottom: 40px; }
+.hero-copy .kicker { font-size: 13px; letter-spacing: 0.3em; color: #c4b5fd; font-weight: 600; margin: 0 0 10px; }
+.hero-copy h1 { font-size: clamp(30px, 5.4vw, 52px); line-height: 1.15; margin: 0 0 12px; font-weight: 800; letter-spacing: 0.01em; }
+.hero-copy p { margin: 0; font-size: clamp(15px, 2vw, 18px); color: #d9d6e4; max-width: 640px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+@media (max-width: 720px) {
+/* phone: show the full family portrait uncropped, copy flows below it on the same dark tone */
+.hero img.bg { height: auto; aspect-ratio: 2 / 1; object-fit: cover; opacity: 1; }
+.hero .veil { display: none; }
+.hero-copy { position: static; padding: 26px 0 34px; }
+}
+.btn {
+display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+text-decoration: none; font-weight: 600; font-size: 15px;
+padding: 11px 22px; border-radius: 999px; min-height: 44px; border: 1px solid transparent;
+cursor: pointer; font-family: inherit;
+}
+.btn-accent { background: var(--accent); color: var(--accent-ink); }
+.btn-accent:hover { background: var(--accent-strong); }
+.btn-ghost-light { border-color: rgba(255,255,255,0.45); color: #fff; background: rgba(10,10,16,0.25); }
+.btn-ghost-light:hover { border-color: #fff; }
+.btn-outline { border-color: var(--line); color: var(--ink); background: var(--surface); }
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ---------- sections ---------- */
+section.block { padding: 56px 0 8px; }
+.sec-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 22px; }
+.sec-head h2 { font-size: clamp(22px, 3.4vw, 30px); margin: 0; font-weight: 800; }
+.sec-head .count { color: var(--ink-3); font-size: 14px; }
+.sec-head p { width: 100%; margin: 4px 0 0; color: var(--ink-2); font-size: 15px; }
+
+/* series posters */
+.posters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+@media (max-width: 980px) { .posters { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .posters { grid-template-columns: 1fr; } }
+.poster {
+position: relative; border-radius: var(--radius); overflow: hidden; text-align: left;
+border: 0; padding: 0; cursor: pointer; background: #101018; color: #fff;
+font-family: inherit; width: 100%;
+}
+.poster img { width: 100%; height: 210px; object-fit: cover; opacity: 0.85; transition: transform 0.5s ease, opacity 0.3s ease; }
+.poster:hover img, .poster:focus-visible img { transform: scale(1.04); opacity: 1; }
+.poster .p-veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,8,14,0) 34%, rgba(8,8,14,0.88) 100%); }
+.poster .p-copy { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 18px; }
+.poster .p-name { font-size: 19px; font-weight: 800; margin: 0; }
+.poster .p-sub { font-size: 13.5px; color: #cfccd9; margin: 2px 0 0; }
+.poster .p-go { font-size: 13px; color: #c4b5fd; font-weight: 600; margin-top: 8px; display: inline-block; }
+
+/* filter chips */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.chip {
+border: 1px solid var(--line); background: var(--chip-bg); color: var(--ink-2);
+border-radius: 999px; padding: 8px 16px; font-size: 14px; cursor: pointer;
+font-family: inherit; min-height: 38px;
+}
+.chip:hover { border-color: var(--accent); color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+
+/* product grid */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+@media (max-width: 980px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+.card {
+background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+overflow: hidden; display: flex; flex-direction: column; box-shadow: none;
+}
+.card .thumb { position: relative; background: var(--surface-2); }
+.card .thumb img { width: 100%; height: 232px; object-fit: contain; padding: 14px; }
+.card .tag {
+position: absolute; top: 12px; left: 12px; font-size: 12px; font-weight: 600;
+background: rgba(10,10,16,0.72); color: #e9e6f5; padding: 4px 10px; border-radius: 999px;
+backdrop-filter: blur(4px);
+}
+.card .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.card h3 { margin: 0; font-size: 18px; font-weight: 700; }
+.card .desc { margin: 0; color: var(--ink-2); font-size: 14px; flex: 1; }
+.card .price { font-size: 17px; font-weight: 800; }
+.card .price small { font-size: 12.5px; color: var(--ink-3); font-weight: 500; }
+.card .price.inquiry { color: var(--accent); font-size: 15.5px; }
+.card .actions { display: flex; gap: 8px; margin-top: 6px; }
+.card .actions .btn { flex: 1; padding: 10px 12px; font-size: 14px; min-height: 42px; }
+.card .detail-btn {
+flex: 0 0 auto; background: var(--surface-2); color: var(--ink); border: 1px solid var(--line);
+border-radius: 999px; padding: 10px 16px; font-size: 14px; cursor: pointer; font-family: inherit; min-height: 42px;
+}
+.card .detail-btn:hover { border-color: var(--accent); color: var(--accent); }
+.empty-note { color: var(--ink-3); padding: 30px 0; display: none; }
+
+/* ---------- how to order / contact ---------- */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+@media (max-width: 980px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 540px) { .steps { grid-template-columns: 1fr; } }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.step .n { font-size: 13px; font-weight: 800; letter-spacing: 0.18em; color: var(--accent); }
+.step h3 { margin: 8px 0 6px; font-size: 16.5px; }
+.step p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+.order-band {
+margin-top: 26px; border-radius: var(--radius); overflow: hidden; position: relative;
+background: #0d0d14; color: #f2f0fa;
+}
+.order-band img { width: 100%; height: 300px; object-fit: cover; opacity: 0.5; }
+.order-band .veil { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9,9,15,0.92) 20%, rgba(9,9,15,0.35) 75%); }
+.order-band .copy { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 28px clamp(20px, 5vw, 52px); max-width: 640px; }
+.order-band h2 { margin: 0 0 10px; font-size: clamp(22px, 3.4vw, 30px); }
+.order-band p { margin: 0 0 18px; color: #d6d3e0; font-size: 15px; }
+
+/* inquiry form */
+.inquiry {
+background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+padding: clamp(20px, 4vw, 34px); display: grid; grid-template-columns: 1fr 1fr; gap: 26px;
+}
+@media (max-width: 820px) { .inquiry { grid-template-columns: 1fr; } }
+.inquiry h2 { margin: 0 0 8px; font-size: clamp(21px, 3vw, 27px); }
+.inquiry .lead { color: var(--ink-2); font-size: 15px; margin: 0 0 14px; }
+.mail-direct { font-size: 15px; }
+.mail-direct a { color: var(--accent); font-weight: 700; text-decoration: none; }
+.mail-direct a:hover { text-decoration: underline; }
+.fineprint { color: var(--ink-3); font-size: 13px; margin-top: 14px; }
+form.inq { display: grid; gap: 12px; }
+form.inq label { font-size: 13.5px; font-weight: 600; color: var(--ink-2); display: grid; gap: 6px; }
+form.inq input, form.inq select, form.inq textarea {
+font: inherit; font-size: 15px; color: var(--ink);
+background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px;
+padding: 10px 12px; width: 100%;
+}
+form.inq textarea { min-height: 92px; resize: vertical; }
+form.inq .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 480px) { form.inq .row { grid-template-columns: 1fr; } }
+form.inq button[type="submit"] { justify-self: start; }
+
+footer.site { margin-top: 64px; border-top: 1px solid var(--line); background: var(--bg-soft); }
+.foot { padding: 34px 0 40px; display: flex; flex-wrap: wrap; gap: 18px 40px; }
+.foot .col h4 { margin: 0 0 8px; font-size: 14px; }
+.foot .col p, .foot .col a { font-size: 13.5px; color: var(--ink-2); margin: 0 0 5px; display: block; text-decoration: none; }
+.foot .col a:hover { color: var(--accent); }
+.foot .legal { width: 100%; color: var(--ink-3); font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 16px; }
+
+/* ---------- product dialog ---------- */
+dialog#product-dialog {
+border: 1px solid var(--line); border-radius: 18px; padding: 0; max-width: 680px; width: calc(100vw - 32px);
+background: var(--surface); color: var(--ink); box-shadow: var(--shadow);
+}
+dialog#product-dialog::backdrop { background: rgba(5, 5, 10, 0.6); }
+.dlg-img { width: 100%; height: 320px; object-fit: contain; background: var(--surface-2); padding: 16px; }
+.dlg-body { padding: 22px 26px 26px; }
+.dlg-body .tag { font-size: 12.5px; font-weight: 700; letter-spacing: 0.12em; color: var(--accent); }
+.dlg-body h3 { margin: 6px 0 10px; font-size: 24px; }
+.dlg-body .desc { color: var(--ink-2); font-size: 15px; margin: 0 0 16px; }
+.dlg-body table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin-bottom: 6px; }
+.dlg-body table th, .dlg-body table td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+.dlg-body table th { color: var(--ink-3); font-weight: 600; width: 42%; }
+.dlg-body table tr.spec-group td {
+font-weight: 700; color: var(--ink); background: var(--surface-2);
+font-size: 13.5px; letter-spacing: 0.04em; padding-top: 11px; padding-bottom: 7px;
+}
+.dlg-note { color: var(--ink-3); font-size: 12.5px; margin: 8px 0 14px; }
+.dlg-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.dlg-close {
+position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 50%;
+border: 1px solid rgba(255,255,255,0.35); background: rgba(10,10,16,0.55); color: #fff;
+font-size: 18px; cursor: pointer; line-height: 1;
+}
+.dlg-wrap { position: relative; }
+@media (prefers-reduced-motion: reduce) {
+html { scroll-behavior: auto; }
+.poster img { transition: none; }
+}
+</style>
+</head>
+<body>
+<header class="site">
+<div class="wrap site-inner">
+<a class="brand home-link" id="brand-link" href="../" data-i18n-aria="brand_aria" aria-label="众涛智能 Maibotics 官网首页">
+<span class="b-zh">众涛智能</span><br /><span class="b-en">Maibotics Store</span>
+</a>
+<nav class="main" data-i18n-aria="nav_aria" aria-label="商城导航">
+<a href="#series" data-i18n="nav_series">产品系列</a>
+<a href="#catalog" data-i18n="nav_catalog">全部产品</a>
+<a href="#process" data-i18n="nav_process">咨询流程</a>
+<a href="#inquiry" data-i18n="nav_inquiry">邮件下单</a>
+<a href="../" class="home-link" data-i18n="nav_home">官网首页</a>
+</nav>
+<div class="lang-switch" role="group" aria-label="Language">
+<button type="button" data-lang="zh" aria-pressed="true">中文</button>
+<button type="button" data-lang="en" aria-pressed="false">EN</button>
+<button type="button" data-lang="ja" aria-pressed="false">日本語</button>
+<button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+</div>
+<a class="head-cta" id="head-cta" href="mailto:info@maibotics.com" data-i18n="contact_sales">联系销售</a>
+</div>
+</header>
+
+<main id="top">
+<!-- Hero -->
+<section class="hero">
+<img class="bg" id="hero-img" src="assets/hero-family.webp" alt="深色影棚紫色轮廓光下同框的四足机器人、轮式机器人、半尺寸与全尺寸人形机器人、展台上的灵巧手与佩戴头戴数采终端的采集员" />
+<div class="veil"></div>
+<div class="hero-copy">
+<div class="wrap">
+<p class="kicker" data-i18n="hero_kicker">MAIBOTICS STORE · GLOBAL DELIVERY</p>
+<h1 data-i18n="hero_h1">在线选购，全球送达</h1>
+<p data-i18n="hero_p">面向服务、工业、科研与娱乐场景的机器人与核心部件，均可在本网站浏览、选购，并通过邮件咨询下单；支持全球配送，专人对接配置、报价与交付。</p>
+<div class="hero-actions">
+<a class="btn btn-accent" href="#catalog" data-i18n="hero_browse">浏览全部产品</a>
+<a class="btn btn-ghost-light" href="#inquiry" data-i18n="hero_order">邮件咨询下单</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Series posters -->
+<section class="block" id="series">
+<div class="wrap">
+<div class="sec-head">
+<h2 data-i18n="series_h2">产品系列</h2>
+<span class="count" data-i18n="series_count">7 大系列 · 28 款产品与服务</span>
+<p data-i18n="series_p">点击系列海报，直接筛选该系列的全部产品。</p>
+</div>
+<div class="posters" id="posters"></div>
+</div>
+</section>
+
+<!-- Catalog -->
+<section class="block" id="catalog">
+<div class="wrap">
+<div class="sec-head">
+<h2 data-i18n="catalog_h2">全部产品</h2>
+<span class="count" id="catalog-count"></span>
+<p data-i18n="catalog_p">全部产品不标价，价格与配置请邮件咨询。点击「详情」查看完整规格参数。所有订单均通过邮件确认配置与最终报价后生效，支持全球送达。</p>
+</div>
+<div class="chips" id="chips" role="group" data-i18n-aria="chips_aria" aria-label="按系列筛选"></div>
+<div class="grid" id="grid"></div>
+<p class="empty-note" id="empty-note" data-i18n="empty_note">该系列下暂无产品。</p>
+</div>
+</section>
+
+<!-- Rental band -->
+<section class="block">
+<div class="wrap">
+<div class="order-band">
+<img id="rental-img" src="assets/rental-band.webp" alt="身着礼服的人形机器人在酒店大堂迎宾" />
+<div class="veil"></div>
+<div class="copy">
+<h2 data-i18n="rental_h2">先租后买，低门槛体验</h2>
+<p data-i18n="rental_p">专业机器人租赁服务：无需大额前期投入，即可把人形机器人部署到展会、发布会、门店与庆典现场，全程提供专业技术支持。</p>
+<div>
+<a class="btn btn-accent" data-mail data-product-idx="27" href="mailto:info@maibotics.com" data-i18n="rental_btn">邮件咨询租赁</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Process -->
+<section class="block" id="process">
+<div class="wrap">
+<div class="sec-head">
+<h2 data-i18n="process_h2">让我们规划您的下一步</h2>
+<p data-i18n="process_p">为您的应用场景找到合适的机器人——四步完成从咨询到落地的对接。</p>
+</div>
+<div class="steps">
+<div class="step"><span class="n">STEP 1</span><h3 data-i18n="step1_h">应用需求</h3><p data-i18n="step1_p">在邮件中说明您的应用场景、工作环境与目标，我们据此匹配产品与配置。</p></div>
+<div class="step"><span class="n">STEP 2</span><h3 data-i18n="step2_h">预算与时间</h3><p data-i18n="step2_p">告知预算范围与期望交付时间，我们给出可行的型号、数量与排期建议。</p></div>
+<div class="step"><span class="n">STEP 3</span><h3 data-i18n="step3_h">方案讨论</h3><p data-i18n="step3_p">与销售团队深入沟通选型、系统集成与现场部署细节，确认最终方案与报价。</p></div>
+<div class="step"><span class="n">STEP 4</span><h3 data-i18n="step4_h">后续跟进</h3><p data-i18n="step4_p">确认优先级并约定下一步行动：合同签订、付款安排、交付与售后支持。</p></div>
+</div>
+</div>
+</section>
+
+<!-- Inquiry / order by email -->
+<section class="block" id="inquiry">
+<div class="wrap">
+<div class="inquiry">
+<div>
+<h2 data-i18n="inquiry_h2">邮件咨询下单</h2>
+<p class="lead" data-i18n="inquiry_lead">本网站为在线选购与下单通道，不设在线支付：在本页浏览、选购产品，填写右侧表单并点击发送，将打开您的邮件客户端，把咨询内容发给我们的销售团队；也可以直接写信联系我们。</p>
+<p class="mail-direct"><span data-i18n="sales_label">销售邮箱：</span><a href="mailto:info@maibotics.com">info@maibotics.com</a></p>
+<p class="mail-direct"><span data-i18n="site_label">公司官网：</span><a href="https://www.maibotics.com" target="_blank" rel="noopener">www.maibotics.com</a></p>
+<p class="fineprint" data-i18n="fineprint">邮件中请尽量注明：意向产品与规格、数量、应用场景、交付地点与期望时间。我们支持全球送达（Global delivery），通常在 1 个工作日内回复确认配置、报价与交期。</p>
+</div>
+<form class="inq" id="inq-form">
+<label><span data-i18n="f_product">意向产品</span>
+<select id="f-product" required></select>
+</label>
+<div class="row">
+<label><span data-i18n="f_name">您的姓名</span><input id="f-name" type="text" autocomplete="name" data-i18n-ph="f_name_ph" placeholder="姓名" /></label>
+<label><span data-i18n="f_company">公司 / 机构</span><input id="f-company" type="text" autocomplete="organization" data-i18n-ph="f_company_ph" placeholder="公司名称" /></label>
+</div>
+<div class="row">
+<label><span data-i18n="f_qty">意向数量</span><input id="f-qty" type="text" inputmode="numeric" data-i18n-ph="f_qty_ph" placeholder="例如：2 台" /></label>
+<label><span data-i18n="f_scene">应用场景</span><input id="f-scene" type="text" data-i18n-ph="f_scene_ph" placeholder="例如：展厅导览" /></label>
+</div>
+<label><span data-i18n="f_msg">需求说明</span>
+<textarea id="f-msg" data-i18n-ph="f_msg_ph" placeholder="请补充配置要求、交付地点、期望交期等信息"></textarea>
+</label>
+<button class="btn btn-accent" type="submit" data-i18n="form_submit">生成咨询邮件并发送</button>
+</form>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="site">
+<div class="wrap foot">
+<div class="col">
+<h4 data-i18n="foot_brand_h">众涛智能 Maibotics</h4>
+<p data-i18n="foot_company">无锡众涛机器人科技有限公司</p>
+<p data-i18n="foot_business">人形机器人硬件定制 · QDD 模组 · 数采设备与服务 · 物理 AI 咨询</p>
+</div>
+<div class="col">
+<h4 data-i18n="foot_buy_h">购买方式</h4>
+<a href="#inquiry" data-i18n="nav_inquiry">邮件咨询下单</a>
+<a href="#process" data-i18n="foot_process">咨询流程</a>
+<a href="#catalog" data-i18n="nav_catalog">全部产品</a>
+</div>
+<div class="col">
+<h4 data-i18n="foot_contact_h">联系我们</h4>
+<a href="mailto:info@maibotics.com">info@maibotics.com</a>
+<a href="https://www.maibotics.com" target="_blank" rel="noopener">www.maibotics.com</a>
+<a href="../" class="home-link" data-i18n="foot_home">返回官网首页</a>
+</div>
+<div class="col"><h4 data-i18n="nav_services">业务领域</h4><a href="../assets/pages/service-humanoid-custom.html" data-i18n="s1_t">人形机器人硬件定制</a><a href="../assets/pages/service-qdd-modules.html" data-i18n="s2_t">QDD 模组定制生产</a><a href="../assets/pages/service-capture-rig.html" data-i18n="s3_t">无本体数采设备定制</a><a href="../assets/pages/service-data-collection.html" data-i18n="s4_t">定制数据采集</a><a href="../assets/pages/service-physical-ai.html" data-i18n="s5_t">物理 AI 关联咨询</a><a href="../assets/pages/service-global-expansion.html" data-i18n="s6_t">海外业务拓展</a><a href="../assets/pages/service-dexterous-hand.html" data-i18n="s7_t">灵巧手定制</a></div><div class="col"><h4 data-i18n="nav_markets">全球市场</h4><a href="../assets/pages/market-japan.html" data-i18n="jp_card_t">日本</a><a href="../assets/pages/market-korea.html" data-i18n="kr_t">韩国</a><a href="../assets/pages/market-europe.html" data-i18n="eu_t">欧洲</a><a href="../assets/pages/market-united-states.html" data-i18n="us_t">美国</a></div><div class="col"><h4 data-i18n="nav_insights">洞察</h4><a href="../assets/pages/insight-humanoid-scaling.html" data-i18n="i1_t">人形机器人量产前夜：为什么硬件定制必须先行</a><a href="../assets/pages/insight-qdd-selection.html" data-i18n="i2_t">QDD 模组选型：扭矩密度不是唯一的答案</a><a href="../assets/pages/insight-robot-free-capture.html" data-i18n="i3_t">无本体数采：让数据采集先于机器人到场</a><a href="../assets/pages/insight-vla-world-models.html" data-i18n="i4_t">VLA 与世界模型：物理 AI 落地的现实路径</a></div><p class="legal" data-i18n="legal">产品价格请邮件咨询，最终以邮件确认的正式报价为准（不含税费、运费与现场服务费）。产品外观以实物为准，页面图片为产品图。</p>
+</div>
+</footer>
+
+<!-- Product detail dialog -->
+<dialog id="product-dialog" aria-labelledby="dlg-name">
+<div class="dlg-wrap">
+<button class="dlg-close" id="dlg-close" data-i18n-aria="dlg_close" aria-label="关闭">×</button>
+<img class="dlg-img" id="dlg-img" alt="" />
+<div class="dlg-body">
+<span class="tag" id="dlg-tag"></span>
+<h3 id="dlg-name"></h3>
+<p class="desc" id="dlg-desc"></p>
+<table id="dlg-table" data-i18n-aria="dlg_specs" aria-label="规格参数"></table>
+<p class="dlg-note" id="dlg-note" hidden></p>
+<div class="dlg-actions">
+<a class="btn btn-accent" id="dlg-mail" href="mailto:info@maibotics.com" data-i18n="dlg_mail_btn">邮件咨询这款产品</a>
+<button class="btn btn-outline" id="dlg-back" type="button" data-i18n="dlg_back">返回浏览</button>
+</div>
+</div>
+</div>
+</dialog>
+
+<script>
+var MAIL = "info@maibotics.com";
+var LANG_ATTR = { zh: "zh-CN", en: "en", ja: "ja", ko: "ko"};
+var curLang = "zh";
+var curFilter = "all";
+var curDlgIdx = -1;
+
+/* ---------- UI strings ---------- */
+var T = {
+zh: {
+s1_t: "人形机器人硬件定制", s2_t: "QDD 模组定制生产", s3_t: "无本体数采设备定制", s4_t: "定制数据采集", s5_t: "物理 AI 关联咨询", s6_t: "海外业务拓展", s7_t: "灵巧手定制", jp_card_t: "日本", kr_t: "韩国", eu_t: "欧洲", us_t: "美国", i1_t: "人形机器人量产前夜：为什么硬件定制必须先行", i2_t: "QDD 模组选型：扭矩密度不是唯一的答案", i3_t: "无本体数采：让数据采集先于机器人到场", i4_t: "VLA 与世界模型：物理 AI 落地的现实路径", nav_services: "业务领域", nav_markets: "全球市场", nav_insights: "洞察", 
+doc_title: "众涛智能 Maibotics 商城",
+meta_desc: "众涛智能 Maibotics 商城：在线选购全尺寸人形机器人、半尺寸人形机器人、轮式双臂机器人、四足机器人、商用清洁机器人、灵巧手与数采设备，通过邮件咨询下单，支持全球送达。",
+brand_aria: "众涛智能 Maibotics 官网首页", nav_aria: "商城导航",
+nav_series: "产品系列", nav_catalog: "全部产品", nav_process: "咨询流程", nav_inquiry: "邮件下单", nav_home: "官网首页",
+contact_sales: "联系销售", cta_subject: "产品咨询",
+hero_kicker: "MAIBOTICS STORE · GLOBAL DELIVERY", hero_h1: "在线选购，全球送达",
+hero_p: "面向服务、工业、科研与娱乐场景的机器人与核心部件，均可在本网站浏览、选购，并通过邮件咨询下单；支持全球配送，专人对接配置、报价与交付。",
+hero_browse: "浏览全部产品", hero_order: "邮件咨询下单",
+hero_alt: "深色影棚紫色轮廓光下同框的四足机器人、轮式机器人、半尺寸与全尺寸人形机器人、展台上的灵巧手与佩戴头戴数采终端的采集员",
+series_h2: "产品系列", series_count: "7 大系列 · 28 款产品与服务", series_p: "点击系列海报，直接筛选该系列的全部产品。",
+catalog_h2: "全部产品", catalog_p: "全部产品不标价，价格与配置请邮件咨询。点击「详情」查看完整规格参数。所有订单均通过邮件确认配置与最终报价后生效，支持全球送达。",
+chips_aria: "按系列筛选", empty_note: "该系列下暂无产品。",
+rental_h2: "先租后买，低门槛体验",
+rental_p: "专业机器人租赁服务：无需大额前期投入，即可把人形机器人部署到展会、发布会、门店与庆典现场，全程提供专业技术支持。",
+rental_btn: "邮件咨询租赁", rental_alt: "身着礼服的人形机器人在酒店大堂迎宾",
+process_h2: "让我们规划您的下一步", process_p: "为您的应用场景找到合适的机器人——四步完成从咨询到落地的对接。",
+step1_h: "应用需求", step1_p: "在邮件中说明您的应用场景、工作环境与目标，我们据此匹配产品与配置。",
+step2_h: "预算与时间", step2_p: "告知预算范围与期望交付时间，我们给出可行的型号、数量与排期建议。",
+step3_h: "方案讨论", step3_p: "与销售团队深入沟通选型、系统集成与现场部署细节，确认最终方案与报价。",
+step4_h: "后续跟进", step4_p: "确认优先级并约定下一步行动：合同签订、付款安排、交付与售后支持。",
+inquiry_h2: "邮件咨询下单",
+inquiry_lead: "本网站为在线选购与下单通道，不设在线支付：在本页浏览、选购产品，填写右侧表单并点击发送，将打开您的邮件客户端，把咨询内容发给我们的销售团队；也可以直接写信联系我们。",
+sales_label: "销售邮箱：", site_label: "公司官网：",
+fineprint: "邮件中请尽量注明：意向产品与规格、数量、应用场景、交付地点与期望时间。我们支持全球送达（Global delivery），通常在 1 个工作日内回复确认配置、报价与交期。",
+f_product: "意向产品", f_name: "您的姓名", f_name_ph: "姓名", f_company: "公司 / 机构", f_company_ph: "公司名称",
+f_qty: "意向数量", f_qty_ph: "例如：2 台", f_scene: "应用场景", f_scene_ph: "例如：展厅导览",
+f_msg: "需求说明", f_msg_ph: "请补充配置要求、交付地点、期望交期等信息", form_submit: "生成咨询邮件并发送",
+foot_brand_h: "众涛智能 Maibotics", foot_company: "无锡众涛机器人科技有限公司",
+foot_business: "人形机器人硬件定制 · QDD 模组 · 数采设备与服务 · 物理 AI 咨询",
+foot_buy_h: "购买方式", foot_process: "咨询流程", foot_contact_h: "联系我们", foot_home: "返回官网首页",
+legal: "产品价格请邮件咨询，最终以邮件确认的正式报价为准（不含税费、运费与现场服务费）。产品外观以实物为准，页面图片为产品图。",
+dlg_close: "关闭", dlg_specs: "规格参数", dlg_order_how: "下单方式", dlg_variants: "可选规格",
+dlg_order_val: "邮件咨询：确认配置与报价后下单，支持全球送达",
+dlg_mail_btn: "邮件咨询这款产品", dlg_back: "返回浏览",
+card_inquiry: "邮件咨询", card_order: "邮件咨询下单", card_detail: "详情",
+count_fmt: "共 {n} 款", poster_go: "查看产品 →", poster_aria: "查看{name}全部产品", alt_suffix: "产品图",
+filter_all: "全部产品", filter_service: "租赁服务",
+m_subject: "{name} 咨询下单",
+m_hello: "您好，我想咨询购买 {name}。",
+m_spec: "意向规格：", m_qty: "数量：", m_scene: "应用场景：", m_delivery: "交付地点与期望时间：", m_contact: "我的联系方式：",
+fm_intro: "您好，我想咨询购买以下产品：", fm_product: "意向产品：", fm_name: "姓名：", fm_company: "公司 / 机构：",
+fm_qty: "意向数量：", fm_scene: "应用场景：", fm_msg: "需求说明：", fm_closing: "请回复确认配置、报价与交期，谢谢。"
+},
+en: {
+s1_t: "Custom Humanoid Hardware", s2_t: "Custom QDD Modules", s3_t: "Robot-Free Capture Rigs", s4_t: "Custom Data Collection", s5_t: "Physical AI Consulting", s6_t: "Global Market Expansion", s7_t: "Custom Dexterous Hands", jp_card_t: "Japan", kr_t: "Korea", eu_t: "Europe", us_t: "United States", i1_t: "Before humanoids scale: why custom hardware comes first", i2_t: "Choosing QDD modules: torque density is not the whole answer", i3_t: "Robot-free capture: data collection that arrives before the robot", i4_t: "VLA and world models: a practical path for Physical AI", nav_services: "Services", nav_markets: "Markets", nav_insights: "Insights", 
+doc_title: "Maibotics Store — Zhongtao Intelligent",
+meta_desc: "Maibotics Store by Zhongtao Intelligent: browse full-size and half-size humanoid robots, wheeled dual-arm robots, quadruped robots, commercial cleaning robots, dexterous hands and data-capture devices online, order by email inquiry, with worldwide delivery.",
+brand_aria: "Zhongtao Intelligent Maibotics — official site home", nav_aria: "Store navigation",
+nav_series: "Series", nav_catalog: "All Products", nav_process: "How It Works", nav_inquiry: "Order by Email", nav_home: "Official Site",
+contact_sales: "Contact Sales", cta_subject: "[Store Inquiry] Product Inquiry",
+hero_kicker: "MAIBOTICS STORE · GLOBAL DELIVERY", hero_h1: "Shop Online, Delivered Worldwide",
+hero_p: "Robots and core components for service, industrial, research and entertainment scenarios — browse and select them here, then order by email inquiry. We deliver worldwide, with a dedicated contact for configuration, quotation and delivery.",
+hero_browse: "Browse all products", hero_order: "Order by email",
+hero_alt: "Quadruped, wheeled, half-size and full-size humanoid robots, dexterous hands on a display stand and an operator wearing a head-mounted data-capture terminal, together in a dark studio with purple rim light",
+series_h2: "Product Series", series_count: "7 series · 28 products & services", series_p: "Click a series poster to filter its products.",
+catalog_h2: "All Products", catalog_p: "No prices are listed; please inquire by email for pricing and configurations. Click “Details” for full specifications. Orders take effect once configuration and final quotation are confirmed by email. Worldwide delivery supported.",
+chips_aria: "Filter by series", empty_note: "No products in this series yet.",
+rental_h2: "Rent First, Buy Later — a Low-Barrier Trial",
+rental_p: "Professional robot rental: deploy humanoid robots at exhibitions, launches, stores and celebrations without a large upfront investment, with full technical support throughout.",
+rental_btn: "Inquire about rental by email", rental_alt: "A humanoid robot in formal dress greeting guests in a hotel lobby",
+process_h2: "Let's Plan Your Next Step", process_p: "Find the right robot for your scenario — four steps from inquiry to deployment.",
+step1_h: "Your Application", step1_p: "Tell us your scenario, working environment and goals by email, and we will match products and configurations.",
+step2_h: "Budget & Timeline", step2_p: "Share your budget range and desired delivery time, and we will suggest feasible models, quantities and schedules.",
+step3_h: "Solution Discussion", step3_p: "Discuss selection, system integration and on-site deployment with our sales team in depth, and confirm the final solution and quotation.",
+step4_h: "Follow-Up", step4_p: "Confirm priorities and agree on next steps: contract signing, payment arrangements, delivery and after-sales support.",
+inquiry_h2: "Order by Email Inquiry",
+inquiry_lead: "This site is an online browsing and ordering channel with no online payment: browse and select products here, fill in the form and click send — your email client will open to send the inquiry to our sales team. You can also write to us directly.",
+sales_label: "Sales email: ", site_label: "Official site: ",
+fineprint: "Please include in your email: the product and specification you want, quantity, application scenario, delivery location and desired timing. We support global delivery and usually reply within 1 business day to confirm configuration, quotation and lead time.",
+f_product: "Product of interest", f_name: "Your name", f_name_ph: "Name", f_company: "Company / Organization", f_company_ph: "Company name",
+f_qty: "Quantity", f_qty_ph: "e.g. 2 units", f_scene: "Application scenario", f_scene_ph: "e.g. showroom guidance",
+f_msg: "Requirements", f_msg_ph: "Configuration requirements, delivery location, desired lead time, etc.", form_submit: "Compose inquiry email & send",
+foot_brand_h: "Zhongtao Intelligent · Maibotics", foot_company: "Wuxi Zhongtao Robotics Technology Co., Ltd.",
+foot_business: "Custom humanoid hardware · QDD modules · Data-capture devices & services · Physical AI consulting",
+foot_buy_h: "How to Buy", foot_process: "How It Works", foot_contact_h: "Contact", foot_home: "Back to official site home",
+legal: "Prices are available by email inquiry; the final quotation confirmed by email prevails (excluding taxes, freight and on-site service fees). Product appearance is subject to the actual item; page images are product photos.",
+dlg_close: "Close", dlg_specs: "Specifications", dlg_order_how: "How to order", dlg_variants: "Available configurations",
+dlg_order_val: "By email inquiry: order after configuration and quotation are confirmed; worldwide delivery supported",
+dlg_mail_btn: "Inquire about this product by email", dlg_back: "Back to browsing",
+card_inquiry: "Email inquiry", card_order: "Order by email inquiry", card_detail: "Details",
+count_fmt: "{n} items", poster_go: "View products →", poster_aria: "View all {name} products", alt_suffix: " product photo",
+filter_all: "All Products", filter_service: "Rental Service",
+m_subject: "{name} — Inquiry & Order",
+m_hello: "Hello, I would like to inquire about purchasing the {name}.",
+m_spec: "Desired configuration:", m_qty: "Quantity:", m_scene: "Application scenario:", m_delivery: "Delivery location & desired timing:", m_contact: "My contact details:",
+fm_intro: "Hello, I would like to inquire about purchasing the following product:", fm_product: "Product: ", fm_name: "Name: ", fm_company: "Company / Organization: ",
+fm_qty: "Quantity: ", fm_scene: "Application scenario: ", fm_msg: "Requirements:", fm_closing: "Please reply to confirm configuration, quotation and lead time. Thank you."
+},
+ja: {
+s1_t: "ヒューマノイド・ハードウェアのカスタム開発", s2_t: "QDDモジュールのカスタム生産", s3_t: "無本体データ収集デバイスのカスタム", s4_t: "カスタムデータ収集", s5_t: "フィジカルAIコンサルティング", s6_t: "海外事業展開", s7_t: "デクステラスハンド（多指ハンド）のカスタム", jp_card_t: "日本", kr_t: "韓国", eu_t: "欧州", us_t: "米国", i1_t: "ヒューマノイド量産前夜：なぜハードウェアのカスタムが先行するのか", i2_t: "QDDモジュールの選定：トルク密度だけが答えではない", i3_t: "無本体データ収集：ロボットより先に現場へ届くデータ", i4_t: "VLAとワールドモデル：フィジカルAI実装の現実的な道筋", nav_services: "事業領域", nav_markets: "グローバル市場", nav_insights: "インサイト", 
+doc_title: "Maibotics ストア｜众涛智能",
+meta_desc: "众涛智能 Maibotics ストア：フルサイズ人型ロボット、ハーフサイズ人型ロボット、車輪型双腕ロボット、四足ロボット、商用清掃ロボット、デクステラスハンド、データ収集デバイスをオンラインで閲覧・選択し、メールお問い合わせで注文。世界中へ配送対応。",
+brand_aria: "众涛智能 Maibotics 公式サイト・ホーム", nav_aria: "ストア ナビゲーション",
+nav_series: "製品シリーズ", nav_catalog: "すべての製品", nav_process: "お問い合わせの流れ", nav_inquiry: "メールで注文", nav_home: "公式サイト・ホーム",
+contact_sales: "営業へのお問い合わせ", cta_subject: "製品について",
+hero_kicker: "MAIBOTICS STORE · GLOBAL DELIVERY", hero_h1: "オンラインで選んで、世界中へお届け",
+hero_p: "サービス、産業、研究、エンターテインメント向けのロボットと中核部品を、本サイトで閲覧・選択し、メールお問い合わせでご注文いただけます。世界中への配送に対応し、構成・見積もり・納品まで専任担当が対応します。",
+hero_browse: "すべての製品を見る", hero_order: "メールで注文相談",
+hero_alt: "ダークスタジオで紫のリムライトを浴びる四足、車輪型、ハーフサイズ、フルサイズの人型ロボット、展示台のデクステラスハンド、頭部装着型データ収集ターミナルを着けた収集員",
+series_h2: "製品シリーズ", series_count: "7シリーズ · 28製品・サービス", series_p: "シリーズポスターをクリックすると、そのシリーズの製品で絞り込めます。",
+catalog_h2: "すべての製品", catalog_p: "価格は掲載していません。価格と構成はメールでお問い合わせください。「詳細」で全仕様をご確認いただけます。ご注文はメールで構成と最終見積もりを確認後に確定します。世界中への配送に対応します。",
+chips_aria: "シリーズで絞り込む", empty_note: "このシリーズにはまだ製品がありません。",
+rental_h2: "まずレンタル、後から購入——低コストで体験",
+rental_p: "プロフェッショナルなロボットレンタルサービス：大きな初期投資なしに、展示会、発表会、店舗、式典へ人型ロボットを導入できます。専門の技術サポートが全程対応します。",
+rental_btn: "レンタルをメールで相談", rental_alt: "礼服を着た人型ロボットがホテルのロビーでお客様を迎える",
+process_h2: "次の一歩を一緒に計画しましょう", process_p: "あなたの用途に合うロボットを——お問い合わせから導入まで4ステップで進めます。",
+step1_h: "用途・ニーズ", step1_p: "メールで用途、作業環境、目標をお知らせください。製品と構成をマッチングします。",
+step2_h: "予算とスケジュール", step2_p: "予算範囲と希望納期をお知らせください。実現可能なモデル、数量、スケジュールを提案します。",
+step3_h: "ソリューション相談", step3_p: "営業チームと選定、システム統合、現場導入の詳細を詰め、最終ソリューションと見積もりを確定します。",
+step4_h: "フォローアップ", step4_p: "優先順位を確認し、次のアクション（契約締結、支払い手配、納品、アフターサポート）を合意します。",
+inquiry_h2: "メールお問い合わせで注文",
+inquiry_lead: "本サイトはオンライン閲覧・注文チャネルで、オンライン決済は行いません。本ページで製品を選び、フォームに入力して送信すると、メールクライアントが開き、営業チームへお問い合わせを送れます。直接メールいただくことも可能です。",
+sales_label: "営業メール：", site_label: "公式サイト：",
+fineprint: "メールには、希望製品と仕様、数量、用途、配送先、希望時期をご記入ください。世界中への配送（Global delivery）に対応し、通常1営業日以内に構成・見積もり・納期を確認して返信します。",
+f_product: "希望製品", f_name: "お名前", f_name_ph: "氏名", f_company: "会社・団体", f_company_ph: "会社名",
+f_qty: "希望数量", f_qty_ph: "例：2台", f_scene: "用途", f_scene_ph: "例：展示ホール案内",
+f_msg: "ご要望", f_msg_ph: "構成要件、配送先、希望納期などをご記入ください", form_submit: "お問い合わせメールを作成して送信",
+foot_brand_h: "众涛智能 Maibotics", foot_company: "无锡众涛机器人科技有限公司",
+foot_business: "人型ロボットのハードウェアカスタム · QDDモジュール · データ収集デバイス＆サービス · フィジカルAIコンサルティング",
+foot_buy_h: "購入方法", foot_process: "お問い合わせの流れ", foot_contact_h: "お問い合わせ", foot_home: "公式サイト・ホームへ戻る",
+legal: "価格はメールでお問い合わせください。最終的にはメールで確認した正式見積もりが優先します（税金、運賃、現地サービス費は含みません）。製品の外観は実物が優先し、ページ画像は製品写真です。",
+dlg_close: "閉じる", dlg_specs: "仕様", dlg_order_how: "注文方法", dlg_variants: "選択可能な仕様",
+dlg_order_val: "メールお問い合わせ：構成と見積もりを確認後に注文、世界中への配送に対応",
+dlg_mail_btn: "この製品をメールで問い合わせる", dlg_back: "一覧に戻る",
+card_inquiry: "メールでお問い合わせ", card_order: "メールで注文相談", card_detail: "詳細",
+count_fmt: "全{n}点", poster_go: "製品を見る →", poster_aria: "{name}の全製品を見る", alt_suffix: " 製品写真",
+filter_all: "すべての製品", filter_service: "レンタルサービス",
+m_subject: "{name} お問い合わせ・注文",
+m_hello: "お世話になっております。{name} の購入についてお問い合わせします。",
+m_spec: "希望仕様：", m_qty: "数量：", m_scene: "用途：", m_delivery: "配送先と希望時期：", m_contact: "連絡先：",
+fm_intro: "お世話になっております。以下の製品の購入についてお問い合わせします。", fm_product: "希望製品：", fm_name: "お名前：", fm_company: "会社・団体：",
+fm_qty: "希望数量：", fm_scene: "用途：", fm_msg: "ご要望：", fm_closing: "構成、見積もり、納期のご確認をお願いいたします。"
+},
+ko: {
+s1_t: "휴머노이드 하드웨어 맞춤 제작", s2_t: "QDD 모듈 맞춤 생산", s3_t: "무본체 데이터 수집 장비 맞춤", s4_t: "맞춤형 데이터 수집", s5_t: "피지컬 AI 컨설팅", s6_t: "해외 사업 확장", s7_t: "덱스터러스 핸드 맞춤 제작", jp_card_t: "일본", kr_t: "한국", eu_t: "유럽", us_t: "미국", i1_t: "휴머노이드 양산 전야: 왜 하드웨어 맞춤 제작이 먼저인가", i2_t: "QDD 모듈 선정: 토크 밀도가 유일한 답은 아니다", i3_t: "무본체 데이터 수집: 로봇보다 먼저 현장에 도착하는 데이터", i4_t: "VLA와 월드 모델: 피지컬 AI 구현의 현실적인 경로", nav_services: "사업 분야", nav_markets: "글로벌 시장", nav_insights: "인사이트", 
+doc_title: "Maibotics 스토어 — 众涛智能",
+meta_desc: "众涛智能 Maibotics 스토어: 풀사이즈 휴머노이드 로봇, 하프사이즈 휴머노이드 로봇, 휠형 양팔 로봇, 사족 로봇, 상업용 청소 로봇, 덱스터러스 핸드, 데이터 캡처 장비를 온라인으로 둘러보고 이메일 문의로 주문하세요. 전 세계 배송 지원.",
+brand_aria: "众涛智能 Maibotics 공식 홈페이지", nav_aria: "스토어 내비게이션",
+nav_series: "제품 시리즈", nav_catalog: "전체 제품", nav_process: "문의 절차", nav_inquiry: "이메일 주문", nav_home: "공식 홈페이지",
+contact_sales: "영업 문의", cta_subject: "[스토어 문의] 제품 문의",
+hero_kicker: "MAIBOTICS STORE · GLOBAL DELIVERY", hero_h1: "온라인으로 선택하고, 전 세계로 배송",
+hero_p: "서비스, 산업, 연구, 엔터테인먼트 분야를 위한 로봇과 핵심 부품을 이 웹사이트에서 둘러보고 선택한 뒤, 이메일 문의로 주문할 수 있습니다. 전 세계 배송을 지원하며, 구성·견적·납품까지 전담 담당자가 대응합니다.",
+hero_browse: "전체 제품 보기", hero_order: "이메일로 주문 문의",
+hero_alt: "어두운 스튜디오에서 보라색 림라이트를 받는 사족, 휠형, 하프사이즈, 풀사이즈 휴머노이드 로봇, 전시대 위의 덱스터러스 핸드, 헤드 마운트 데이터 캡처 단말을 착용한 수집원",
+series_h2: "제품 시리즈", series_count: "7개 시리즈 · 28개 제품 및 서비스", series_p: "시리즈 포스터를 클릭하면 해당 시리즈 제품으로 바로 필터링됩니다.",
+catalog_h2: "전체 제품", catalog_p: "모든 제품은 가격이 표시되지 않으니, 가격과 구성은 이메일로 문의해 주세요. '상세'를 클릭하면 전체 사양을 확인할 수 있습니다. 모든 주문은 이메일로 구성과 최종 견적을 확인한 후 확정되며, 전 세계 배송을 지원합니다.",
+chips_aria: "시리즈별 필터", empty_note: "해당 시리즈에는 아직 제품이 없습니다.",
+rental_h2: "먼저 렌탈하고 나중에 구매 — 낮은 진입 장벽",
+rental_p: "전문 로봇 렌탈 서비스: 큰 초기 투자 없이 휴머노이드 로봇을 전시회, 발표회, 매장, 행사 현장에 배치할 수 있으며, 전 과정 전문 기술 지원을 제공합니다.",
+rental_btn: "렌탈 이메일 문의", rental_alt: "정장을 입은 휴머노이드 로봇이 호텔 로비에서 손님을 맞이하는 모습",
+process_h2: "다음 단계를 함께 계획해요", process_p: "귀하의 활용 분야에 맞는 로봇을 — 문의부터 도입까지 4단계로 진행합니다.",
+step1_h: "활용 요구", step1_p: "이메일로 활용 분야, 작업 환경, 목표를 알려 주시면 제품과 구성을 매칭해 드립니다.",
+step2_h: "예산 및 일정", step2_p: "예산 범위와 희망 납품 시기를 알려 주시면 가능한 모델, 수량, 일정을 제안합니다.",
+step3_h: "솔루션 논의", step3_p: "영업팀과 선정, 시스템 통합, 현장 배치 세부 사항을 심도 있게 논의하고 최종 솔루션과 견적을 확정합니다.",
+step4_h: "후속 진행", step4_p: "우선순위를 확인하고 계약 체결, 결제 절차, 납품 및 사후 지원 등 다음 단계를 합의합니다.",
+inquiry_h2: "이메일 문의 주문",
+inquiry_lead: "이 웹사이트는 온라인 결제 없는 온라인 열람·주문 채널입니다. 이 페이지에서 제품을 둘러보고 선택한 뒤, 오른쪽 양식을 작성해 전송을 클릭하면 이메일 클라이언트가 열려 영업팀에 문의를 보낼 수 있습니다. 직접 이메일을 보내셔도 됩니다.",
+sales_label: "영업 이메일: ", site_label: "공식 홈페이지: ",
+fineprint: "이메일에는 희망 제품 및 사양, 수량, 활용 분야, 배송 장소와 희망 시기를 기재해 주세요. 전 세계 배송(Global delivery)을 지원하며, 보통 1영업일 이내에 구성, 견적, 납기를 확인해 회신합니다.",
+f_product: "희망 제품", f_name: "성함", f_name_ph: "이름", f_company: "회사 / 기관", f_company_ph: "회사명",
+f_qty: "희망 수량", f_qty_ph: "예: 2대", f_scene: "활용 분야", f_scene_ph: "예: 전시장 안내",
+f_msg: "요구 사항", f_msg_ph: "구성 요구, 배송 장소, 희망 납기 등을 입력해 주세요", form_submit: "문의 이메일 작성 및 전송",
+foot_brand_h: "众涛智能 Maibotics", foot_company: "无锡众涛机器人科技有限公司",
+foot_business: "휴머노이드 하드웨어 맞춤 제작 · QDD 모듈 · 데이터 수집 장비 및 서비스 · 피지컬 AI 컨설팅",
+foot_buy_h: "구매 방법", foot_process: "문의 절차", foot_contact_h: "문의", foot_home: "공식 홈페이지로 돌아가기",
+legal: "가격은 이메일로 문의해 주세요. 최종적으로 이메일로 확인된 공식 견적이 기준입니다(세금, 운임, 현장 서비스 비용 제외). 제품 외관은 실물이 기준이며, 페이지 이미지는 제품 사진입니다.",
+dlg_close: "닫기", dlg_specs: "사양", dlg_order_how: "주문 방법", dlg_variants: "선택 가능 사양",
+dlg_order_val: "이메일 문의: 구성과 견적을 확인한 후 주문, 전 세계 배송 지원",
+dlg_mail_btn: "이 제품 이메일로 문의하기", dlg_back: "목록으로 돌아가기",
+card_inquiry: "이메일 문의", card_order: "이메일 문의 주문", card_detail: "상세",
+count_fmt: "총 {n}개", poster_go: "제품 보기 →", poster_aria: "{name} 전체 제품 보기", alt_suffix: " 제품 이미지",
+filter_all: "전체 제품", filter_service: "렌탈 서비스",
+m_subject: "{name} 문의 및 주문",
+m_hello: "안녕하세요. {name} 구매를 문의합니다.",
+m_spec: "희망 사양:", m_qty: "수량:", m_scene: "활용 분야:", m_delivery: "배송 장소 및 희망 시기:", m_contact: "연락처:",
+fm_intro: "안녕하세요. 아래 제품의 구매를 문의합니다.", fm_product: "희망 제품: ", fm_name: "성함: ", fm_company: "회사 / 기관: ",
+fm_qty: "희망 수량: ", fm_scene: "활용 분야: ", fm_msg: "요구 사항:", fm_closing: "구성, 견적, 납기를 확인해 회신 부탁드립니다. 감사합니다."
+}
+};
+
+/* ---------- series data (zh base + translations) ---------- */
+var SERIES = [
+{ id: "full", name: "全尺寸人形", sub: "全尺寸人形机器人", desc: "为服务、现场表演与机器人科研而生。", img: "assets/poster-full.webp", alt: "全尺寸人形机器人在大堂为访客引路" },
+{ id: "wheel", name: "轮式机器人", sub: "轮式具身智能机器人", desc: "面向商业、工业与科研应用的双臂移动机器人。", img: "assets/poster-wheel.webp", alt: "轮式双臂机器人在仓库搬运货物" },
+{ id: "half", name: "半尺寸人形", sub: "半尺寸人形机器人", desc: "为互动、表演与机器人开发打造。", img: "assets/poster-half.webp", alt: "半尺寸人形机器人" },
+{ id: "quad", name: "四足机器人", sub: "四足机器人", desc: "覆盖巡检、运输、科研与娱乐的四足型号。", img: "assets/poster-quad.webp", alt: "四足机器人在户外地形行走" },
+{ id: "hand", name: "灵巧手与末端", sub: "灵巧手、夹爪与数据手套", desc: "为机器人提供灵巧操作与触觉感知的末端部件。", img: "assets/poster-hand.webp", alt: "一对高自由度灵巧手立在实验台上" },
+{ id: "capture", name: "数采设备", sub: "捕捉真实世界交互", desc: "头戴与手持多模态数据采集系统。", img: "assets/poster-capture.webp", alt: "采集员佩戴头戴数采设备进行双手装配演示" },
+{ id: "clean", name: "商用清洁", sub: "商用清洁机器人", desc: "覆盖小、中、大型室内空间的清洁型号。", img: "assets/poster-clean.webp", alt: "商用清洁机器人在商场作业" }
+];
+var SERIES_I18N = {
+en: {
+full: { name: "Full-Size Humanoid", sub: "Full-size humanoid robots", desc: "Built for service, live performance and robotics research.", alt: "A full-size humanoid robot guiding a visitor in a lobby" },
+wheel: { name: "Wheeled Robots", sub: "Wheeled embodied-AI robots", desc: "Dual-arm mobile robots for commercial, industrial and research use.", alt: "A wheeled dual-arm robot carrying goods in a warehouse" },
+half: { name: "Half-Size Humanoid", sub: "Half-size humanoid robots", desc: "Made for interaction, performance and robot development.", alt: "A half-size humanoid robot" },
+quad: { name: "Quadruped Robots", sub: "Quadruped robots", desc: "Quadruped models for inspection, transport, research and entertainment.", alt: "A quadruped robot walking on outdoor terrain" },
+hand: { name: "Dexterous Hands & End Effectors", sub: "Dexterous hands, grippers and data gloves", desc: "End effectors giving robots dexterous manipulation and tactile sensing.", alt: "A pair of high-DOF dexterous hands standing on a lab bench" },
+capture: { name: "Data Capture", sub: "Capturing real-world interaction", desc: "Head-worn and handheld multimodal data-capture systems.", alt: "An operator wearing a head-worn capture device demonstrating two-handed assembly" },
+clean: { name: "Commercial Cleaning", sub: "Commercial cleaning robots", desc: "Cleaning models for small, medium and large indoor spaces.", alt: "A commercial cleaning robot working in a shopping mall" }
+},
+ja: {
+full: { name: "フルサイズヒューマノイド", sub: "フルサイズ人型ロボット", desc: "サービス、ライブパフォーマンス、ロボット研究のために。", alt: "ロビーで来訪者を案内するフルサイズ人型ロボット" },
+wheel: { name: "車輪型ロボット", sub: "車輪型エンボディドAIロボット", desc: "商業・産業・研究用途の双腕モバイルロボット。", alt: "倉庫で貨物を運ぶ車輪型双腕ロボット" },
+half: { name: "ハーフサイズヒューマノイド", sub: "ハーフサイズ人型ロボット", desc: "インタラクション、パフォーマンス、ロボット開発のために。", alt: "ハーフサイズ人型ロボット" },
+quad: { name: "四足ロボット", sub: "四足ロボット", desc: "巡回点検、運搬、研究、エンターテインメント向けの四足モデル。", alt: "屋外の地形を歩く四足ロボット" },
+hand: { name: "デクステラスハンド＆エンドエフェクタ", sub: "器用なハンド、グリッパー、データグローブ", desc: "ロボットに器用な操作と触覚センシングをもたらすエンドエフェクタ。", alt: "実験台に立つ高自由度のデクステラスハンド一対" },
+capture: { name: "データ収集デバイス", sub: "実世界のインタラクションを捉える", desc: "頭部装着型・手持ち型のマルチモーダルデータ収集システム。", alt: "頭部装着型の収集デバイスを着けて両手組立をデモする収集員" },
+clean: { name: "商用クリーニング", sub: "商用清掃ロボット", desc: "小・中・大型の屋内空間に対応する清掃モデル。", alt: "ショッピングモールで作業する商用清掃ロボット" }
+},
+ko: {
+full: { name: "풀사이즈 휴머노이드", sub: "풀사이즈 휴머노이드 로봇", desc: "서비스, 라이브 퍼포먼스, 로봇 연구를 위해 설계되었습니다.", alt: "로비에서 방문객을 안내하는 풀사이즈 휴머노이드 로봇" },
+wheel: { name: "휠형 로봇", sub: "휠형 임보디드 AI 로봇", desc: "상업·산업·연구용 양팔 모바일 로봇.", alt: "창고에서 화물을 운반하는 휠형 양팔 로봇" },
+half: { name: "하프사이즈 휴머노이드", sub: "하프사이즈 휴머노이드 로봇", desc: "인터랙션, 퍼포먼스, 로봇 개발을 위해 제작되었습니다.", alt: "하프사이즈 휴머노이드 로봇" },
+quad: { name: "사족 로봇", sub: "사족 로봇", desc: "순찰·점검, 운반, 연구, 엔터테인먼트를 아우르는 사족 모델.", alt: "야외 지형을 걷는 사족 로봇" },
+hand: { name: "덱스터러스 핸드 및 엔드 이펙터", sub: "덱스터러스 핸드, 그리퍼, 데이터 글러브", desc: "로봇에 정교한 조작과 촉각 센싱을 제공하는 엔드 이펙터.", alt: "실험대에 서 있는 고자유도 덱스터러스 핸드 한 쌍" },
+capture: { name: "데이터 캡처 장비", sub: "실세계 인터랙션 캡처", desc: "헤드 마운트 및 핸드헬드 멀티모달 데이터 수집 시스템.", alt: "헤드 마운트 캡처 장비를 착용하고 양손 조립을 시연하는 수집원" },
+clean: { name: "상업용 청소", sub: "상업용 청소 로봇", desc: "소·중·대형 실내 공간을 아우르는 청소 모델.", alt: "쇼핑몰에서 작업하는 상업용 청소 로봇" }
+}
+};
+function seriesL(s) {
+if (curLang === "zh") return s;
+var d = SERIES_I18N[curLang] && SERIES_I18N[curLang][s.id];
+return d ? { id: s.id, img: s.img, name: d.name, sub: d.sub, desc: d.desc, alt: d.alt } : s;
+}
+function seriesName(id) {
+var t = T[curLang];
+if (id === "service") return t.filter_service;
+for (var i = 0; i < SERIES.length; i++) if (SERIES[i].id === id) { var s = seriesL(SERIES[i]); return s.name + " · " + s.sub; }
+return "";
+}
+
+/* ---------- products (zh base; spec values stay as-is in every language) ---------- */
+var PRODUCTS = [
+/* ---------- 全尺寸人形 ---------- */
+{ name: "全尺寸人形机器人 旗舰款", series: "full", img: "assets/p-full-flagship.webp",
+desc: "新一代全尺寸人形机器人，为舞台而生的「硅基明星」：仅 55 kg 机身却能输出 12 kW 瞬时功率，功率重量比达 0.218 kW/kg（行业领先），可完成空中漫步等高难度动作；模特级身材比例，外观与角色均可完全定制。",
+specs: [
+["机身、运动与动力", [["身高","173 cm"],["重量","55 kg"],["瞬时功率","12 kW"],["最大电流","150 A"],["功率重量比","0.218 kW/kg"],["最长续航","最高 10 h"],["电池","双电池包 · 1152 Wh · 全极耳电芯"],["换电","10 s"],["机身材质","镁合金、钛合金与 TPU"]]],
+["部署与连接", [["定位","标配 UWB · 精度 < ±10 cm"],["集群控制","100+ 台"],["网络","双模块 5G · 双卡支持"],["部署","单人完成部署"],["包装","可折叠 · 自主进出航空箱"],["动作 / 角色平台","LinkCraft / LinkSoul"],["交互","语音、肩部触碰与多模态感知"],["定制","服装、贴膜与外壳"],["开发","开放接口"],["验证","92 项汽车级可靠性测试"],["设计使用寿命","最高 3 年"]]]
+],
+note: "最长续航取决于负载与工况；连续作业采用换电方式。设计使用寿命不等于保修期。" },
+{ name: "全尺寸人形机器人 长续航款", series: "full", img: "assets/p-full-ultra.webp",
+desc: "商用全尺寸人形机器人：8 小时续航、700 TOPS 算力、自主充电，支持 7×24 小时不间断运行，面向真实商业场景的长期部署。",
+specs: [
+["机身、感知与操作", [["身高","174 cm"],["宽 × 深","52 × 30 cm"],["重量","60 kg"],["算力","700 TOPS"],["感知","激光雷达 + 360° 环视"],["RGB-D 相机","具身与地形相机"],["交互相机","广角双目 RGB"],["环视相机","3 颗广角鱼眼相机"],["手臂","单臂 7 自由度"],["腿部","单腿 6 自由度"],["腰部","3 自由度"],["灵巧手","最高 20 自由度 · 全向触觉感知"],["物品搬运","从薄纸到 5 kg"],["机架","镁合金 + 碳纤维尼龙"]]],
+["动力、部署与连接", [["标准续航","8 h"],["充电","自主充电 + 10 秒换电"],["散热","定制 ADU 风冷"],["定位","UWB 室内 + RTK 室外"],["定位精度","< ±1 cm"],["网络","双频全球 5G · 双 eSIM + 实体 SIM"],["集群控制","百台级协同"],["部署","单人 · 自主进出箱体"],["运输","折叠收纳 · SUV 运输"],["维护","自动故障诊断 · 模块化设计"],["学习","单次示范学习新技能"],["开发","开放接口"],["安全","3 m 风险预测 · 接触停机 · 双急停 · 防跌落"],["验证","92 步检验 · 碰撞、跌落与温度测试"]]]
+] },
+{ name: "全尺寸人形机器人 商用款", series: "full", img: "assets/p-full-commercial.webp",
+desc: "业内首款实现规模化商用部署的全尺寸人形机器人，通过 CR、CE-MD、CE-RED、FCC 四大国际认证，已在 20 余家头部企业落地应用。",
+specs: [
+["规格参数", [["身高","169 cm"],["尺寸","169（高）× 75（宽）× 30（长）cm"],["净重","≈69 kg"],["主动自由度","双臂 7×2、双腿 6×2、头部 2、灵巧手 6×2"],["续航","站立 + 语音播报：3 h；行走：1.5 h"],["电池容量","14.4 Ah"],["充电时间","2 h"],["充电功率","≤500 W"],["充电电压","48 V DC"],["工作温湿度","0~40 ℃，相对湿度 10%~90%，无凝露"],["存储温湿度","−20 ℃ 至 70 ℃，相对湿度 10%~90%，无凝露"],["防护等级","关节模组 IP5X"],["最小通行宽度","本体遥控 >1 m，导航通行 >2 m"],["最大越障高度","20 mm"],["最大作业坡度","8%（角度 4.57°）"],["感知能力","激光雷达 ×1 + 鱼眼相机 ×2 + RGBD 相机 ×2 + RGB 相机 ×1"],["语音能力","支持大模型智能交互语音"],["轻载作业能力","支持物品自助分发"],["遥操作","无线遥控器"],["扬声器","双 5 W"],["舞蹈开发支持","支持"],["组网软件支持","支持"],["最大移动速度","最高 0.8 m/s，日常使用 ≤0.6 m/s"],["移动模式","支持平移、斜行与原地旋转"],["通信协议","TCP/IP"],["通信模组","WiFi、4G/5G 移动网络"],["基础算力板","16 核高性能 CPU"],["高算力板","Jetson AGX Orin 64G"],["灵巧手抓重","掌心向下 <3 kg；掌心向上钩握 <8 kg"],["单臂额定负载","2 kg"],["末端线速度","1 m/s"],["手臂运动空间","J1（肩俯仰）±170°、J2（肩横滚）−30°~95°、J3（肩偏航）±170°、J4（肘俯仰）−1°~118°、J5（腕横滚）±170°、J6（腕俯仰）±45°、J7（腕偏航）±30°"],["腿部运动空间","J1（髋横滚）−37~40°、J2（髋偏航）±75°、J3（髋俯仰）−50°~110°、J4（膝俯仰）−5°~140°、J5（踝俯仰）−30°~52°、J6（踝横滚）±28°"],["头部运动空间","俯仰关节 ±23°、旋转关节 ±45°"]]]
+] },
+/* ---------- 轮式机器人 ---------- */
+{ name: "轮式双臂机器人 标准款", series: "wheel", img: "assets/p-wheel.webp",
+desc: "轮式具身智能机器人，集双臂操作、移动能力与多模态交互于一体。官方应用涵盖工业搬运、物流分拣、精密作业、商业引导、安防巡检、零售与科学研究。欢迎邮件沟通您的任务需求、工作环境、预算与时间表。",
+specs: [
+["机身与运动", [["尺寸","760 × 640 × 1,225–1,795 mm"],["底盘","全向移动、阿克曼转向、原地旋转"],["最大速度","1.5 m/s"],["全身自由度","26（不含末端执行器）"]]],
+["手臂与负载", [["单臂额定负载","5 kg"],["手臂力控","全关节力控"],["单臂自由度","7"],["末端执行器","可选灵巧手或夹爪"]]],
+["算力与感知", [["算力","NVIDIA Jetson T5000，2,070 TFLOPS（FP4）"],["传感器","3 颗鱼眼相机、2 台 3D 激光雷达、8 颗超声波传感器、3 台 RGB-D 相机、1 台广角双目相机"]]],
+["动力", [["供电","双电池热插拔 + 自主回充"]]]
+] },
+{ name: "轮式双臂机器人 重载款", series: "wheel", img: "assets/p-wheel-max.webp",
+desc: "移动双臂机器人，面向重载精密搬运、码垛以及高位货架作业场景。",
+specs: [
+["搬运", [["单臂额定负载","20 kg"],["双臂标准负载","40 kg"],["双臂峰值负载","50 kg"],["垂直作业范围","0.1–2.5 m"]]],
+["运动与动力", [["底盘运动","前进 / 后退、任意角度蟹行、原地旋转"],["最大行驶速度","1.5 m/s"],["全身自由度","21（不含末端执行器）"],["续航","约 8 小时"],["补能","自动充电与手动换电"]]]
+] },
+/* ---------- 半尺寸人形 ---------- */
+{ name: "半尺寸人形机器人 互动款", series: "half", img: "assets/p-half-neo.webp",
+desc: "入门级人形机器人，为娱乐与商业表演而生：支持丰富的全身动作与大量预设技能，具备强大的多模态主动交互能力，角色可自定义——一位能随时切换角色、持续吸引观众的表演者。",
+specs: [
+["整机", [["身高","约 1.31 m"],["重量","约 35 kg"],["本体自由度","30"],["含灵巧手总自由度","47（手部 10 主动 + 6 被动）"],["电池","约 500 Wh"]]]
+] },
+{ name: "半尺寸人形机器人 专业款", series: "half", img: "assets/p-half-ultra.webp",
+desc: "为真实商业部署打造的专业人形机器人：移动、交互与任务执行全面强悍，专为导览讲解、零售服务、文化娱乐表演以及科研教育场景而设计。",
+specs: [
+["整机", [["身高","约 1.31 m"],["重量","约 39 kg"],["本体自由度","31"],["含灵巧手总自由度","47（手部 10 主动 + 6 被动）"],["电池","约 500 Wh"]]]
+] },
+{ name: "半尺寸人形机器人 教育款", series: "half", img: "assets/p-half-edu.webp",
+desc: "面向机器人教育、科学研究与职业培训的平台，为反复拆装、调试与二次开发而设计。",
+specs: [
+["机器人", [["身高","130 cm（含仿真头）"],["重量","35 kg"],["最大行走速度","1.8 m/s"],["末端最大负载","3 kg"],["全身自由度","29"],["单臂自由度","7"],["标准续航","2 h"],["电池容量","500 Wh"]]],
+["开发", [["算力","1 × RK3588"],["感知","支持传感器加装"],["二次开发","支持"],["组装","头部、躯干、关节执行器、手臂与腿部模块化组装；夹爪可独立拆卸"],["末端选配","夹爪、仿真手或仿真拳"]]]
+] },
+{ name: "半尺寸人形机器人 数采开发款", series: "half", img: "assets/p-half-rec.webp",
+desc: "通过全身遥操作采集示范数据开发具身模型：可更换末端执行器，打通「采集—训练—评估—部署」完整工作流。",
+specs: [
+["机器人", [["身高","131 cm"],["重量","40 kg"],["最大行走速度","2 m/s"],["末端最大负载","3 kg"],["全身自由度","31"],["单臂自由度","7"],["标准续航","2 h"],["电池容量","500 Wh"]]],
+["感知与选配", [["算力","NVIDIA Orin NX 16 GB"],["相机","交互 RGB、双目 RGB、头部 RGB-D、腕部 RGB-D 与后视相机"],["激光雷达","支持"],["主动交互","支持"],["二次开发","支持"],["末端执行器","可选灵巧手或夹爪"],["VR 遥操作","可选 VR 头显、手柄与动捕套件"]]]
+] },
+/* ---------- 四足机器人 ---------- */
+{ name: "四足机器人 基础款", series: "quad", img: "assets/p-quad-pro.webp",
+desc: "紧凑、迅捷、高度敏捷的四足机器人。内置强化学习运动算法，可自主适应多种地面，实现真正的全地形行走。",
+specs: [
+["规格参数", [["材质","铝合金 + 高强度工程塑料"],["站立尺寸（长 × 宽 × 高）","635 × 360 × 420 mm"],["卧倒尺寸（长 × 宽 × 高）","675 × 435 × 145 mm"],["整机重量（含电池）","15.5 kg"],["工作温度","0 ℃~40 ℃"],["自由度","整机 12，每腿 3"],["充电时长","约 1 小时（电量 10%–90%）"],["续航（工作时间）","1–2 小时"],["续航里程","6 km ± 1 km"],["基础算力","高性能 8 核 CPU"],["最大工作功率","3500 W"],["最大速度","3.5 m/s"],["有效负载","5 kg"],["连续爬楼高度","16 cm"],["最大爬坡","标准条件 30°，极限条件最高 40°"],["垂直跳跃高度","35 cm"],["执行器类型","高功率密度运动单元"],["最大关节扭矩","48 N·m"],["精密关节电机（铝合金壳体）","12 个"],["关节活动范围（机身）","−28°~28°"],["关节活动范围（大腿）","−170°~66°"],["关节活动范围（小腿）","35°~156°"],["相机视场角","DFOV 122°、HFOV 111°、VFOV 70°"],["IMU","标准版"],["标准动作","站立、卧倒、阻尼模式、俯仰调节、高度调节、水平转向"],["特技动作","前跳、上跳、双足站立、后空翻、挥手等"],["实时图传","支持"],["二次开发（SDK）","不支持"],["扩展接口","无"],["电池","额定容量 4.6 Ah，电压 43.2 V"],["电源适配器","标配"],["充电座","标配"],["遥控器","摇杆遥控器"],["保修期","1 年"]]]
+] },
+{ name: "四足机器人 教育款", series: "quad", img: "assets/p-quad-edu.webp",
+desc: "紧凑敏捷的四足机器人，内置强化学习运动算法，自主适应各类地面、全地形行走，并支持二次开发与定制，适合教学与科研。",
+specs: [
+["规格参数", [["材质","铝合金 + 高强度工程塑料"],["站立尺寸（长 × 宽 × 高）","635 × 360 × 420 mm"],["卧倒尺寸（长 × 宽 × 高）","675 × 435 × 145 mm"],["整机重量（含电池）","15.5 kg"],["工作温度","0 ℃~40 ℃"],["自由度","整机 12，每腿 3"],["充电时长","约 1 小时（电量 10%–90%）"],["续航（工作时间）","1–2 小时"],["续航里程","6 km ± 1 km"],["基础算力","高性能 8 核 CPU"],["最大工作功率","3500 W"],["最大速度","3.5 m/s"],["有效负载","5 kg"],["连续爬楼高度","16 cm"],["最大爬坡","标准条件 30°，极限条件最高 40°"],["垂直跳跃高度","35 cm"],["执行器类型","高功率密度运动单元"],["最大关节扭矩","48 N·m"],["精密关节电机（铝合金壳体）","12 个"],["关节活动范围（机身）","−28°~28°"],["关节活动范围（大腿）","−170°~66°"],["关节活动范围（小腿）","35°~156°"],["相机视场角","DFOV 122°、HFOV 111°、VFOV 70°"],["IMU","标准版"],["标准动作","站立、卧倒、阻尼模式、俯仰调节、高度调节、水平转向"],["特技动作","前跳、上跳、双足站立、后空翻、挥手等"],["实时图传","支持"],["二次开发（SDK）","支持"],["扩展接口","以太网 ×1、USB ×2、电源口 ×2、SBUS ×1、UART ×1"],["电池","额定容量 4.6 Ah，电压 43.2 V"],["电源适配器","标配"],["充电座","标配"],["遥控器","摇杆遥控器"],["保修期","1 年"]]]
+] },
+{ name: "四足机器人 全地形款", series: "quad", img: "assets/p-quad-ultra.webp",
+desc: "紧凑敏捷的全地形四足机器人，内置强化学习运动算法；广泛应用于安防巡逻、科研教育与互动娱乐等领域。",
+specs: [
+["规格参数", [["材质","铝合金 + 高强度工程塑料"],["站立尺寸（长 × 宽 × 高）","630 × 360 × 420 mm"],["卧倒尺寸（长 × 宽 × 高）","670 × 435 × 145 mm"],["整机重量（含电池）","16 kg"],["自由度","整机 12，每腿 3"],["工作温度","0 ℃~40 ℃"],["防护等级","IP54"],["电池模组","额定容量 4.6 Ah，电压 43.2 V"],["充电时长","约 1 小时（电量 10%–90%）"],["续航（工作时间）","1–2 小时"],["续航里程","6 ± 1 km"],["最大速度","3.7 m/s"],["有效负载","5 kg"],["连续爬楼高度","16 cm"],["最大爬坡","标准 30°，最高 40°"],["垂直跳跃高度","35 cm"],["最大关节扭矩","48 N·m"],["关节活动范围（机身）","−28°~+28°"],["关节活动范围（大腿）","−170°~−66°"],["关节活动范围（小腿）","+35°~+156°"],["IMU","标准"],["相机","1920 × 1080，DFOV 122°、HFOV 111°、VFOV 70°"],["标准动作","站立、卧倒、阻尼模式、俯仰调节、高度调节、水平转向；前跳、上跳、双足站立、后空翻、挥手等"],["实时图传","支持"],["二次开发（SDK）","支持，提供 SDK 开发包、标准化接口、机器人模型与仿真接口，支持 Isaac Sim 等仿真环境"],["通信","支持 WiFi 5.0 与蓝牙 5.0"],["扩展接口","以太网 ×1、USB ×2、电源口 ×2、SBUS ×1、UART ×1"],["目标跟踪","支持"],["电池","标称容量 5 Ah；额定容量 4.6 Ah；电压 43.2 V"],["电源适配器","标配"],["充电座","标配"],["遥控器","带屏遥控器"]]]
+] },
+{ name: "四足机器人 轮足款", series: "quad", img: "assets/p-quad-ultraw.webp",
+desc: "轮足复合四足机器人，为巡逻、巡检以及机器人教育与科研而设计。",
+specs: [
+["机身与负载", [["底盘","轮足复合"],["重量","22 kg"],["额定负载","5 kg"],["防护等级","IP54"]]],
+["续航与机动", [["负载续航","1 h"],["里程","9 km"],["连续爬楼台阶高度","16 cm"],["跳跃越障高度","35 cm"],["电机峰值扭矩","48 N·m"]]]
+] },
+{ name: "四足机器人 中型款", series: "quad", img: "assets/p-quad-max.webp",
+desc: "中型四足机器人，可在轮式与足式运动之间切换，面向工业巡检与安防巡逻。",
+specs: [
+["机身与负载", [["额定负载","25 kg"],["重量","41 kg"]]],
+["电池与续航", [["电池模组","2 × 504.9 Wh"],["最长续航 / 里程（空载）","5 h / 29 km"],["最长续航 / 里程（满载）","3.5 h / 18 km"]]],
+["机动", [["最大速度","6 m/s"],["连续爬楼台阶高度","25 cm"],["最大爬坡角","45°"]]],
+["防护", [["防护等级","IP67"]]]
+] },
+{ name: "四足机器人 重载款", series: "quad", img: "assets/p-quad-maxpro.webp",
+desc: "大型四足机器人，面向重载运输与应急响应，具备强化学习运动控制与环境感知能力。",
+specs: [
+["机身与负载", [["额定负载","50 kg"],["重量（含电池）","68 ± 1 kg"]]],
+["电池与续航", [["电池容量","2,081 Wh"],["续航（50 kg 负载）","2 h"],["续航（空载）","5.5 h（实测 5.5 ± 0.5 h，取决于测试方法与条件）"]]],
+["机动", [["实验室最高速度","3 m/s"],["软件限速行驶速度","2 m/s"],["连续爬楼台阶高度","30 cm"],["最大爬坡角","45°"]]],
+["工况", [["防护等级","IP67"],["工作温度","−20 ℃ 至 55 ℃"]]]
+] },
+/* ---------- 商用清洁 ---------- */
+{ name: "商用清洁机器人 小型款", series: "clean", img: "assets/p-clean-s.webp",
+desc: "为 500–1,000 ㎡ 场所设计，覆盖办公空间、酒店公寓与零售门店，可钻入桌台与货架下方清洁。",
+specs: [
+["底盘与导航", [["尺寸","520 × 510 × 278 mm"],["重量","17.5 kg"],["行驶速度","0.4–0.6 m/s"],["爬坡能力","10°"],["越障高度","30 mm"],["最小净空高度","300 mm"],["工作噪声","<62 dB"]]],
+["清洁性能", [["清洁效率","300–700 m²/h"],["垃圾回收率","95%"],["洗地宽度","370 mm"],["清洁宽度","390 mm"],["沿边清洁距离","≤50 mm"]]],
+["动力与容量", [["电池容量","25 Ah"],["洗地续航","4 h"],["充电时间","2 h"],["尘盒","1.3 L"],["清水 / 污水箱","4 L / 3.5 L"]]],
+["基站", [["尘盒","10 L"],["最大功率","400 W"],["额定输入","200–240 V"],["自动化","充电、加排水、集尘与拖布烘干"]]]
+]},
+{ name: "商用清洁机器人 紧凑款", series: "clean", img: "assets/p-clean-splus.webp",
+desc: "紧凑型室内清洁机器人，适用于酒店、超市与办公场所，硬地洗刷与地毯自动适配二合一。",
+specs: [
+["底盘与导航", [["尺寸","520 × 510 × 680 mm"],["重量","22.5 kg"],["行驶速度","0.4–0.6 m/s"],["爬坡能力","8°"],["越障高度","30 mm"],["最小净空高度","700 mm"],["工作噪声","<62 dB"]]],
+["清洁性能", [["清洁效率","180–250 m²/h"],["垃圾回收率","95%"],["洗地宽度","370 mm"],["清洁宽度","390 mm"],["沿边清洁距离","<50 mm"]]],
+["动力与容量", [["电池容量","23 Ah"],["续航","4 h"],["充电时间","2 h"],["尘盒","1.3 L"],["清水 / 污水箱","4 L / 3.5 L"]]],
+["基站", [["尘盒","10 L"],["最大功率","400 W"],["额定输入","200–240 V"],["自动化","充电、加排水、滚刷自清洁与可部署移动水站"]]]
+]},
+{ name: "商用清洁机器人 一体款", series: "clean", img: "assets/p-clean-m.webp",
+desc: "一体化清洁机器人，从容应对超市、酒店、办公、展厅与仓库中的狭窄通道与多变室内布局。",
+specs: [
+["底盘与导航", [["尺寸","680 × 510 × 1,015 mm"],["重量","140 kg"],["行驶速度","1.2 m/s"],["爬坡能力","满载 5° / 空载 8°"],["越障高度","15 mm"],["最小通道宽度","600 mm"],["转弯半径","800 mm"],["工作噪声","<65 dB(A)"]]],
+["清洁性能", [["清洁效率","最高 1,400 m²/h"],["垃圾回收率","95%"],["污水箱自清洁","支持"],["洗地宽度","380 mm"],["边刷清洁宽度","600 mm"],["刮水器宽度","540 mm"],["沿边清洁距离","0 cm"],["下压力","25 kg（按规格）"]]],
+["动力与容量", [["电池","24 V，60 Ah"],["续航","洗地 3 h / 推尘 8 h"],["充电时间","1.5 h"],["尘盒","1.6 L"],["清水 / 污水箱","25 L / 25 L"]]],
+["基站", [["水箱","4 L"],["清水补给速率","5–8 L/min"],["污水排放速率","4–8 L/min"],["最大功率","1,200 W"],["额定输入","200–240 V"],["自动化","充电、补水、排水、洗涤剂补给，以及滚刷模组、刮水器、污水箱与基站自清洁"]]]
+]},
+{ name: "商用清洁机器人 大型款", series: "clean", img: "assets/p-clean-l.webp",
+desc: "首款面向中大型室内环境的智能清洁机器人，扫地、洗地、拖地三合一。搭载激光雷达与视觉融合的高级多传感器系统，轻松导航复杂环境；全自动基站支持自动充电、自动加水排水与污水箱自清洁，大幅降低维护工作量，以更高清洁质量降低人力成本，并为运营提供数据洞察。",
+specs: [
+["清洁系统", [["清洁功能","扫地、洗地、拖地三合一"],["滚刷","创新双滚刷设计"],["对地压力","最高 16 kPa"],["喷水速率","800 ml/min"],["刮水器","双腔设计，带二次污水处理模组"]]],
+["感知与通行", [["探测","广角激光探测 + 视觉融合"],["沿边 / 定点清洁","支持"],["门禁与电梯联动","支持自主乘梯、跨楼层多区域作业"]]],
+["基站", [["功能","自动充电、自动加水排水与污水箱自清洁"]]]
+]},
+/* ---------- 灵巧手与末端 ---------- */
+{ name: "灵巧手 科研款", series: "hand", img: "assets/p-hand-ultra.webp",
+desc: "科研级灵巧手，面向具身 AI 训练、遥操作示教、数据采集以及接触丰富的双手操作任务。",
+specs: [
+["手部", [["主动自由度","21"],["重复定位精度","依所选配置与测试方法确认"],["尺寸","210 × 93 × 50 mm"],["重量","≤900 g"],["抓取负载","依所选配置、抓取方式与测试条件确认"],["典型开合响应时间","0.2 s"],["通信","CAN FD / 以太网（接口可用性以配置为准）"],["兼容性","ROS 2、NVIDIA Isaac、MuJoCo、Python 与 C++ SDK"]]],
+["指尖感知", [["方式","视触觉"],["力测量范围","0–25 N"],["典型力分辨率","0.005 N"],["空间分辨率","0.04 mm"],["形变场测量精度","0.08 mm"],["感知密度","约 50,000 点/cm²"]]]
+]},
+{ name: "灵巧手 旗舰款", series: "hand", img: "assets/p-hand.webp",
+variants: ["左手", "右手", "双手（一对）"],
+desc: "紧凑型高自由度交互灵巧手：小巧的体积、全面的兼容性。作为业内少有的紧凑高自由度灵巧手，可广泛适配各类人形机器人，大幅提升交互智能。",
+specs: [
+["规格参数", [["重量","≤550 g"],["尺寸","180 × 85 × 38.5 mm"],["材质","PA + 硅胶"],["主动自由度","10"],["总自由度","16"],["传动","连杆机构"],["驱动方式","电机 + 齿轮"],["关节角度","四指弯曲 80°；四指外展 ±10°；拇指弯曲 50°；拇指外展 100°；拇指旋转 60°"],["最小闭合时间（典型）","0.7 s"],["最小抓握直径","5 mm"],["手指复位精度（典型）","0.5 mm"],["最大指尖力（典型）","5 N"],["工作电压","24 V"],["待机电流","0.2 A"],["最大电流","3.5 A"],["通信接口","CANFD / RS485"],["工作温度","−10~45 ℃"],["抓取负载（刚性圆物 Ø5 cm，掌心向上）","1 kg"],["抓取负载（刚性圆物 Ø5 cm，掌心侧向）","0.5 kg"],["传感器阵列","300+ 触觉点"],["触觉阵列力分辨率","0.1 N"],["感知范围","0~20 N"],["最大允许力（无损）","200 N"],["系统支持","Windows"],["通信速率","1 kHz"],["数据包大小","Rx：51 字节，Tx：61 字节"],["反馈参数","关节位置（P）、角度（A）、扭矩（t）、速度、温度、电压 / 电流、触觉压力"],["控制模式","P-A 模式（位置 / 角度）、扭矩模式、PtA 混合模式（位置 + 扭矩）、速度模式、触觉模式"],["二次开发","支持"],["兼容性","兼容主流与第三方机器人"]]]
+]},
+{ name: "灵巧手 轻量款", series: "hand", img: "assets/p-hand-lite.webp",
+variants: ["左手", "右手", "双手（一对）"],
+desc: "为小型人形机器人打造的紧凑轻量灵巧手：4 个主动自由度、共 11 个自由度，开合仅需 0.5 秒，支持生动的交互与日常操作。标准配置不含触觉传感器。可选左手、右手或一对。",
+specs: [
+["规格参数", [["重量","≤350 g"],["尺寸","140 × 71 × 32.5 mm"],["自由度","4 主动 / 11 总"],["开合时间","0.5 s"],["垂直抓取","1 kg"],["最大指尖力","7.5 N"],["重复定位精度","±0.5 mm"],["工作电压","24 V（18–30 V）"],["控制模式","位置控制、力-位混合、力-位-速混合"],["通信接口","CAN FD / RS485"],["触觉感知（可选）","五指指尖（含食指与拇指内侧）与掌心"],["开发支持","SDK / 控制接口 / 底层协议"],["适配机身高度","0.8–1.3 m"],["跌落测试","1 m 自由跌落（参考 GB/T 2423.7—2018）"]]]
+]},
+{ name: "灵巧手 轻量触觉款", series: "hand", img: "assets/p-hand-lite.webp",
+variants: ["左手", "右手", "双手（一对）"],
+desc: "在轻量款基础上配备指尖与掌心触觉传感器，提供接触反馈：4 个主动自由度、共 11 个自由度，0.5 秒开合，支持生动交互、日常操作与触觉数据采集。可选左手、右手或一对。",
+specs: [
+["规格参数", [["重量","≤350 g"],["尺寸","140 × 71 × 32.5 mm"],["自由度","4 主动 / 11 总"],["开合时间","0.5 s"],["垂直抓取","1 kg"],["最大指尖力","7.5 N"],["重复定位精度","±0.5 mm"],["工作电压","24 V（18–30 V）"],["控制模式","位置控制、力-位混合、力-位-速混合"],["通信接口","CAN FD / RS485"],["触觉感知","五指指尖（含食指与拇指内侧）与掌心"],["开发支持","SDK / 控制接口 / 底层协议"],["适配机身高度","0.8–1.3 m"],["跌落测试","1 m 自由跌落（参考 GB/T 2423.7—2018）"]]]
+]},
+{ name: "工业夹爪", series: "hand", img: "assets/p-gripper.webp",
+desc: "精准与力量兼备：140 N 夹持力、触觉感知与 IP65 防护，集成于不足 800 g 的紧凑机身之中。",
+specs: [
+["规格参数", [["重量","<800 g"],["最大夹持力","140 N"],["负载","额定 3 kg · 最大 5 kg"],["最大行程","110 ± 5 mm"],["开合时间","全行程 0.4 s（最快）；0–60 mm 0.25 s（最快）"],["重复定位精度","±0.1 mm"],["触觉感知","压阻-应变融合；0–200 N（0–25 N 内保证精度）；力分辨率 0.1 N · 每指 70 个感知点"],["自由度","1 主动 + 1 被动（自适应）"],["接口","CAN FD · RS485"],["使用寿命","100 万次循环"],["兼容 / 选配","兼容 UMI · 可选指尖触觉感知与相机"]]]
+],
+note: "触觉感知与相机的可用性取决于所选配置。"},
+/* ---------- 数采设备 ---------- */
+{ name: "头戴数采终端", series: "capture", img: "assets/p-capture-view.webp",
+desc: "头戴多目相机与双腕相机同步采集：同时记录工作空间与腕部层面的交互细节，为具身智能训练提供第一人称多模态数据。无本体数采，不占用机器人本体，随到随采。",
+specs: [
+["采集硬件", [["头部相机","3 颗鱼眼相机 + 1 组双目相机"],["腕部相机","每只手腕 1 颗广角相机"],["头部鱼眼视场","180° H × 136° V"],["头部双目视场","140° H × 111° V"],["腕部广角视场","140° H × 111° V"],["分辨率与帧率","2 MP @ 60 fps"],["快门","全局快门"],["IMU","车规级 9 轴，1,000 Hz"]]],
+["运行与输出", [["连接","Wi-Fi 6 / USB 3.0"],["同步","设备间亚毫秒级无线时间同步"],["续航","2 h，快换电池"],["存储","本地存储与云端直传"],["数据流","七路相机 RGB、深度、IMU、空间轨迹、麦克风音频与人体姿态信息"]]]
+]},
+{ name: "手持触觉夹爪", series: "capture", img: "assets/p-capture-gripper.webp",
+desc: "手持触觉夹爪，直接记录人类的抓握与交互：同步视频与毫米级轨迹追踪，把真实操作过程转化为可用的训练数据。",
+specs: [
+["硬件", [["夹爪","快换式双指 3D 触觉夹爪"],["重量","587 g（高配版）/ 540 g（标准版）"],["续航","2.5 h，快换"],["存储","本地存储与云端直传"],["通信","Wi-Fi 6 / USB 3.0"],["无线时间同步","设备间亚毫秒级"],["轨迹精度","毫米级空间定位"]]],
+["传感器", [["鱼眼视场","177° H × 140° V"],["双目视场","111° H × 68° V"],["分辨率与帧率","2 MP @ 60 fps"],["快门","全局快门"],["IMU","车规级 9 轴，1,000 Hz"],["触觉阵列空间分辨率","1.6 mm"],["触觉阵列力分辨率","0.05 N"]]]
+]},
+{ name: "数据手套", series: "capture", img: "assets/p-glove.webp",
+variants: ["标准版（一副）", "Pro 版（一副）"],
+desc: "集高精度手部动作捕捉与灵巧手遥操作于一体的数据手套：6 个 EMF 传感器 + 7 个 IMU，配套 Windows 软件支持可视化、标定、录制、回放与遥操作。Pro 版增加全掌触觉感知——每只手 17 个分区共 746 个触觉点，触觉与手势数据时间对齐。两个版本均成副销售。",
+specs: [
+["规格参数", [["传感","6 EMF + 7 IMU 融合追踪"],["位置精度","≤1 mm（典型）"],["姿态精度","≤1.5°（典型）"],["抗干扰","内置抗磁算法，针对电磁场、金属物体与双手使用优化"],["手部解算输出","21 个关节角度 · 21 个关键点 · 5 个指尖位姿"],["运动传感器输出率","EMF：125 Hz · IMU：1000 Hz"],["动作到数据延迟","10 ms*"],["全掌触觉","标准版 — · Pro 版 746 点 / 每手 17 分区"],["触觉输出率","Pro 版 125 Hz"],["力范围","Pro 版 0–20 N"],["力分辨率","Pro 版 0.1 N"],["空间分辨率","Pro 版 <3 mm"],["重量（含线缆）","标准版 105 ± 5 g · Pro 版 130 ± 5 g"],["标定时间","10–15 s"],["遥操作兼容","灵巧手 旗舰款 · 灵巧手 轻量款 · 灵巧手 科研款"],["尺码","M（L 即将推出）"]]]
+],
+note: "共享数值适用于两个版本；「—」表示 Pro 版专属能力。*设备输出 <10 ms，非端到端遥操作延迟。"},
+/* ---------- 租赁服务 ---------- */
+{ name: "专业机器人租赁服务", series: "service", img: "assets/rental.webp",
+desc: "围绕终端场景核心需求，提供高性价比、高适配的机器人租赁服务：无需大额前期投入，企业即可快速部署各类智能机器人，降本增效、升级服务品质。服务覆盖多行业多场景，全程提供专业技术支持，让租赁省心、用机无忧。"}
+];
+
+/* ---------- product translations (same order as PRODUCTS) ---------- */
+var PROD_I18N = [
+{ en: { name: "Full-Size Humanoid Robot — Flagship", desc: "A new-generation full-size humanoid robot, a “silicon star” born for the stage: a body of just 55 kg delivers 12 kW of peak power — a power-to-weight ratio of 0.218 kW/kg, leading the industry — enabling demanding moves such as aerial walking. Model-grade proportions, with appearance and persona fully customizable.", note: "Maximum endurance depends on load and operating conditions; continuous operation uses battery swapping. Design service life is not a warranty period." },
+  ja: { name: "フルサイズ人型ロボット フラッグシップモデル", desc: "新世代のフルサイズ人型ロボット、ステージのために生まれた『シリコンスター』。わずか55 kgのボディで12 kWの瞬時出力を発揮し、出力重量比は業界トップの0.218 kW/kg。エアウォークなどの高難度アクションも可能です。モデル級のプロポーションで、外観もキャラクターもフルカスタマイズできます。", note: "最大駆動時間は負荷と使用条件により異なります。連続作業はバッテリー交換方式です。設計使用寿命は保証期間とは異なります。" },
+  ko: { name: "풀사이즈 휴머노이드 로봇 플래그십", desc: "새 세대 풀사이즈 휴머노이드 로봇, 무대를 위해 태어난 '실리콘 스타'. 55 kg에 불과한 본체로 12 kW의 순간 출력을 내며, 출력 대 중량비 0.218 kW/kg(업계 최고 수준)로 에어 워킹 같은 고난도 동작도 가능합니다. 모델급 비율에 외관과 캐릭터 모두 맞춤 제작이 가능합니다.", note: "최대 구동 시간은 부하와 작동 조건에 따라 달라지며, 연속 작업은 배터리 교체 방식을 사용합니다. 설계 사용 수명은 보증 기간과 다릅니다." } },
+{ en: { name: "Full-Size Humanoid Robot — Long-Endurance", desc: "A commercial full-size humanoid robot: 8-hour endurance, 700 TOPS of compute and autonomous charging, supporting 24/7 continuous operation for long-term deployment in real commercial scenarios." },
+  ja: { name: "フルサイズ人型ロボット 長時間駆動モデル", desc: "商用フルサイズ人型ロボット。8時間の駆動、700 TOPSの演算性能、自律充電に対応し、24時間365日の連続稼働が可能。実際の商業シーンでの長期導入向けです。" },
+  ko: { name: "풀사이즈 휴머노이드 로봇 장시간 구동 모델", desc: "상용 풀사이즈 휴머노이드 로봇. 8시간 구동, 700 TOPS 연산 성능, 자율 충전을 지원해 24시간 무중단 운영이 가능하며, 실제 상업 현장의 장기 배치를 위해 설계되었습니다." } },
+{ en: { name: "Full-Size Humanoid Robot — Commercial", desc: "The industry's first full-size humanoid robot to achieve scaled commercial deployment, certified to CR, CE-MD, CE-RED and FCC, and already in use at more than 20 leading enterprises." },
+  ja: { name: "フルサイズ人型ロボット 商用モデル", desc: "業界で初めて大規模な商用導入を実現したフルサイズ人型ロボット。CR、CE-MD、CE-RED、FCCの4つの国際認証を取得し、20社以上の大手企業で導入実績があります。" },
+  ko: { name: "풀사이즈 휴머노이드 로봇 상용 모델", desc: "업계 최초로 대규모 상용 배치를 달성한 풀사이즈 휴머노이드 로봇. CR, CE-MD, CE-RED, FCC 4대 국제 인증을 획득했으며, 20여 개 선도 기업에 도입되었습니다." } },
+{ en: { name: "Wheeled Dual-Arm Robot — Standard", desc: "A wheeled embodied-AI robot integrating dual-arm manipulation, mobility and multimodal interaction. Official applications include industrial handling, logistics sorting, precision work, commercial guidance, security patrol, retail and scientific research. Email us your task requirements, working environment, budget and timeline." },
+  ja: { name: "車輪型双腕ロボット スタンダードモデル", desc: "双腕操作、移動能力、マルチモーダルインタラクションを一体化した車輪型エンボディドAIロボット。公式用途は産業搬送、物流仕分け、精密作業、商業案内、警備巡回、小売、科学研究など。タスク要件、作業環境、予算、スケジュールをメールでご相談ください。" },
+  ko: { name: "휠형 양팔 로봇 스탠다드", desc: "양팔 조작, 이동 능력, 멀티모달 인터랙션을 하나로 통합한 휠형 임보디드 AI 로봇. 공식 활용 분야는 산업 운반, 물류 분류, 정밀 작업, 상업 안내, 보안 순찰, 리테일, 과학 연구 등입니다. 작업 요구 사항, 작업 환경, 예산, 일정을 이메일로 상담해 주세요." } },
+{ en: { name: "Wheeled Dual-Arm Robot — Heavy-Duty", desc: "A mobile dual-arm robot for heavy-duty precision handling, palletizing and high-shelf operations." },
+  ja: { name: "車輪型双腕ロボット 高負荷モデル", desc: "高負荷の精密搬送、パレタイジング、高所棚作業向けのモバイル双腕ロボット。" },
+  ko: { name: "휠형 양팔 로봇 고하중 모델", desc: "고하중 정밀 운반, 팔레타이징, 고층 선반 작업을 위한 모바일 양팔 로봇." } },
+{ en: { name: "Half-Size Humanoid Robot — Interactive", desc: "An entry-level humanoid robot made for entertainment and commercial performance: rich full-body motions and many preset skills, strong multimodal proactive interaction, and customizable personas — a performer that can switch roles at any time and keep audiences engaged." },
+  ja: { name: "ハーフサイズ人型ロボット インタラクティブモデル", desc: "エンターテインメントと商業パフォーマンスのためのエントリーレベル人型ロボット。豊富な全身モーションと多数のプリセットスキル、強力なマルチモーダル能動インタラクションを備え、キャラクターはカスタマイズ可能。いつでも役を切り替え、観客を惹きつけ続けるパフォーマーです。" },
+  ko: { name: "하프사이즈 휴머노이드 로봇 인터랙티브", desc: "엔터테인먼트와 상업 퍼포먼스를 위한 엔트리급 휴머노이드 로봇. 풍부한 전신 동작과 다수의 프리셋 스킬, 강력한 멀티모달 능동 인터랙션을 갖추고 캐릭터를 맞춤 설정할 수 있어, 언제든 역할을 바꾸며 관객의 시선을 사로잡는 퍼포머입니다." } },
+{ en: { name: "Half-Size Humanoid Robot — Professional", desc: "A professional humanoid robot built for real commercial deployment: strong across mobility, interaction and task execution, designed for guided tours, retail service, cultural and entertainment performance, and research and education." },
+  ja: { name: "ハーフサイズ人型ロボット プロフェッショナルモデル", desc: "実際の商業導入のために作られたプロフェッショナル人型ロボット。移動、インタラクション、タスク実行のすべてに強く、ガイド解説、小売サービス、文化・エンターテインメント公演、研究・教育シーン向けに設計されています。" },
+  ko: { name: "하프사이즈 휴머노이드 로봇 프로페셔널", desc: "실제 상업 배치를 위해 제작된 프로페셔널 휴머노이드 로봇. 이동, 인터랙션, 작업 수행 모두 강력하며, 가이드 해설, 리테일 서비스, 문화·엔터테인먼트 공연, 연구·교육 현장을 위해 설계되었습니다." } },
+{ en: { name: "Half-Size Humanoid Robot — Education", desc: "A platform for robotics education, scientific research and vocational training, designed for repeated assembly, debugging and secondary development." },
+  ja: { name: "ハーフサイズ人型ロボット 教育モデル", desc: "ロボット教育、科学研究、職業訓練向けのプラットフォーム。繰り返しの分解・組立、調整、二次開発のために設計されています。" },
+  ko: { name: "하프사이즈 휴머노이드 로봇 교육용", desc: "로봇 교육, 과학 연구, 직업 훈련을 위한 플랫폼으로, 반복적인 분해·조립, 디버깅, 2차 개발을 위해 설계되었습니다." } },
+{ en: { name: "Half-Size Humanoid Robot — Data-Capture Development", desc: "Develop embodied models by collecting demonstration data through full-body teleoperation: interchangeable end effectors and a complete “collect — train — evaluate — deploy” workflow." },
+  ja: { name: "ハーフサイズ人型ロボット データ収集開発モデル", desc: "全身テレオペレーションでデモデータを収集し、エンボディドモデルを開発。エンドエフェクタは交換可能で、『収集—学習—評価—デプロイ』の完全なワークフローを実現します。" },
+  ko: { name: "하프사이즈 휴머노이드 로봇 데이터 수집 개발용", desc: "전신 원격 조작으로 시연 데이터를 수집해 임보디드 모델을 개발합니다. 엔드 이펙터를 교체할 수 있으며 '수집—학습—평가—배포'의 완전한 워크플로를 제공합니다." } },
+{ en: { name: "Quadruped Robot — Basic", desc: "A compact, swift and highly agile quadruped robot. Built-in reinforcement-learning locomotion algorithms let it adapt autonomously to varied ground for true all-terrain walking." },
+  ja: { name: "四足ロボット ベーシックモデル", desc: "コンパクトで俊敏、高い機敏性を備えた四足ロボット。強化学習による運動アルゴリズムを内蔵し、多様な地面に自律適応して真の全地形歩行を実現します。" },
+  ko: { name: "사족 로봇 베이직", desc: "컴팩트하고 빠르며 민첩성이 뛰어난 사족 로봇. 강화학습 운동 알고리즘을 내장해 다양한 지면에 자율적으로 적응하며 진정한 전지형 보행을 구현합니다." } },
+{ en: { name: "Quadruped Robot — Education", desc: "A compact, agile quadruped robot with built-in reinforcement-learning locomotion: autonomous adaptation to all kinds of ground, all-terrain walking, and support for secondary development and customization — ideal for teaching and research." },
+  ja: { name: "四足ロボット 教育モデル", desc: "コンパクトで機敏な四足ロボット。強化学習の運動アルゴリズムを内蔵し、各種地面への自律適応と全地形歩行に対応。二次開発とカスタマイズも可能で、教育と研究に最適です。" },
+  ko: { name: "사족 로봇 교육용", desc: "컴팩트하고 민첩한 사족 로봇. 강화학습 운동 알고리즘을 내장해 각종 지면에 자율 적응하며 전지형 보행이 가능하고, 2차 개발과 맞춤 제작을 지원해 교육과 연구에 적합합니다." } },
+{ en: { name: "Quadruped Robot — All-Terrain", desc: "A compact, agile all-terrain quadruped robot with built-in reinforcement-learning locomotion, widely used in security patrol, research and education, and interactive entertainment." },
+  ja: { name: "四足ロボット 全地形モデル", desc: "コンパクトで機敏な全地形四足ロボット。強化学習の運動アルゴリズムを内蔵し、警備巡回、研究・教育、インタラクティブエンターテインメントなど幅広い分野で活用されています。" },
+  ko: { name: "사족 로봇 전지형", desc: "컴팩트하고 민첩한 전지형 사족 로봇. 강화학습 운동 알고리즘을 내장해 보안 순찰, 연구·교육, 인터랙티브 엔터테인먼트 등 다양한 분야에서 활용됩니다." } },
+{ en: { name: "Quadruped Robot — Wheel-Leg Hybrid", desc: "A wheel-leg hybrid quadruped robot designed for patrol, inspection, and robotics education and research." },
+  ja: { name: "四足ロボット 車輪・脚ハイブリッドモデル", desc: "車輪・脚ハイブリッドの四足ロボット。巡回、点検、ロボット教育・研究のために設計されています。" },
+  ko: { name: "사족 로봇 휠-레그 하이브리드", desc: "휠-레그 하이브리드 사족 로봇으로, 순찰, 점검, 로봇 교육 및 연구를 위해 설계되었습니다." } },
+{ en: { name: "Quadruped Robot — Mid-Size", desc: "A mid-size quadruped robot that switches between wheeled and legged locomotion, for industrial inspection and security patrol." },
+  ja: { name: "四足ロボット 中型モデル", desc: "中型四足ロボット。車輪式と脚式の移動を切り替え可能で、産業点検と警備巡回向けです。" },
+  ko: { name: "사족 로봇 중형", desc: "중형 사족 로봇으로, 휠형과 다리형 이동을 전환할 수 있어 산업 점검과 보안 순찰에 적합합니다." } },
+{ en: { name: "Quadruped Robot — Heavy-Duty", desc: "A large quadruped robot for heavy-duty transport and emergency response, with reinforcement-learning motion control and environment perception." },
+  ja: { name: "四足ロボット 高負荷モデル", desc: "大型四足ロボット。高負荷運搬と緊急対応向けで、強化学習による運動制御と環境認識能力を備えています。" },
+  ko: { name: "사족 로봇 고하중", desc: "대형 사족 로봇으로, 고하중 운반과 긴급 대응을 위해 강화학습 운동 제어와 환경 인식 능력을 갖추고 있습니다." } },
+{ en: { name: "Commercial Cleaning Robot — Small", desc: "Designed for 500–1,000 ㎡ venues — offices, hotel apartments and retail stores — and able to clean under desks and shelves." },
+  ja: { name: "商用清掃ロボット 小型モデル", desc: "500–1,000 ㎡の施設向けに設計。オフィス、ホテルアパートメント、小売店舗に対応し、デスクや棚の下にも入り込んで清掃できます。" },
+  ko: { name: "상업용 청소 로봇 소형", desc: "500–1,000 ㎡ 시설을 위해 설계되어 사무 공간, 호텔 아파트, 리테일 매장을 아우르며, 책상과 선반 아래까지 들어가 청소할 수 있습니다." } },
+{ en: { name: "Commercial Cleaning Robot — Compact", desc: "A compact indoor cleaning robot for hotels, supermarkets and offices, combining hard-floor scrubbing with automatic carpet adaptation." },
+  ja: { name: "商用清掃ロボット コンパクトモデル", desc: "コンパクトな屋内清掃ロボット。ホテル、スーパー、オフィスに適し、ハードフロアの洗浄とカーペットへの自動適応を一体化しています。" },
+  ko: { name: "상업용 청소 로봇 컴팩트", desc: "컴팩트한 실내 청소 로봇으로 호텔, 슈퍼마켓, 사무 공간에 적합하며, 단단한 바닥 세척과 카펫 자동 적응을 하나로 결합했습니다." } },
+{ en: { name: "Commercial Cleaning Robot — All-in-One", desc: "An all-in-one cleaning robot that handles narrow aisles and varied indoor layouts in supermarkets, hotels, offices, showrooms and warehouses with ease." },
+  ja: { name: "商用清掃ロボット 一体型モデル", desc: "一体型清掃ロボット。スーパー、ホテル、オフィス、展示場、倉庫の狭い通路や多様な屋内レイアウトにも余裕で対応します。" },
+  ko: { name: "상업용 청소 로봇 일체형", desc: "일체형 청소 로봇으로, 슈퍼마켓, 호텔, 사무실, 전시장, 창고의 좁은 통로와 다양한 실내 레이아웃에도 여유 있게 대응합니다." } },
+{ en: { name: "Commercial Cleaning Robot — Large", desc: "The first intelligent cleaning robot for medium and large indoor environments, combining sweeping, scrubbing and mopping. An advanced multi-sensor system fusing LiDAR and vision navigates complex environments with ease; the fully automatic base station supports auto-charging, automatic water filling and draining, and sewage-tank self-cleaning — greatly reducing maintenance, lowering labor costs with higher cleaning quality, and providing operational data insights." },
+  ja: { name: "商用清掃ロボット 大型モデル", desc: "中・大型屋内環境向け初のインテリジェント清掃ロボット。掃き掃除、洗浄、水拭きの3-in-1。LiDARとビジョンを融合した高度なマルチセンサーシステムで複雑な環境も容易にナビゲーション。全自動ベースステーションは自動充電、自動給排水、汚水タンクのセルフクリーニングに対応し、メンテナンス負担を大幅に削減。より高い清掃品質で人件費を抑え、運営向けのデータインサイトも提供します。" },
+  ko: { name: "상업용 청소 로봇 대형", desc: "중·대형 실내 환경을 위한 최초의 지능형 청소 로봇으로, 쓸기·세척·물걸레질을 하나로 결합했습니다. LiDAR와 비전을 융합한 고급 멀티센서 시스템으로 복잡한 환경도 쉽게 탐색하며, 전자동 베이스 스테이션은 자동 충전, 자동 급·배수, 오수 탱크 자가 청소를 지원해 유지보수 부담을 크게 줄입니다. 더 높은 청소 품질로 인건비를 낮추고 운영 데이터 인사이트를 제공합니다." } },
+{ en: { name: "Dexterous Hand — Research", desc: "A research-grade dexterous hand for embodied-AI training, teleoperation teaching, data capture and contact-rich bimanual manipulation tasks." },
+  ja: { name: "デクステラスハンド 研究モデル", desc: "研究グレードのデクステラスハンド。エンボディドAIの学習、テレオペレーション示教、データ収集、接触の多い両手操作タスク向けです。" },
+  ko: { name: "덱스터러스 핸드 연구용", desc: "연구용 덱스터러스 핸드로, 임보디드 AI 학습, 원격 조작 시연, 데이터 수집, 접촉이 많은 양손 조작 작업을 위해 설계되었습니다." } },
+{ en: { name: "Dexterous Hand — Flagship", desc: "A compact high-DOF interactive dexterous hand: small size, broad compatibility. One of the few compact high-DOF dexterous hands in the industry, it fits a wide range of humanoid robots and greatly enhances interaction intelligence.", variants: ["Left hand", "Right hand", "Pair (both hands)"] },
+  ja: { name: "デクステラスハンド フラッグシップモデル", desc: "コンパクトな高自由度インタラクティブ・デクステラスハンド。小さなサイズと幅広い互換性を備え、業界でも数少ないコンパクト高自由度ハンドとして、各種人型ロボットに幅広く適合し、インタラクション知能を大幅に高めます。", variants: ["左手", "右手", "両手（1ペア）"] },
+  ko: { name: "덱스터러스 핸드 플래그십", desc: "컴팩트한 고자유도 인터랙티브 덱스터러스 핸드. 작은 크기와 폭넓은 호환성을 갖추고, 업계에서도 드문 컴팩트 고자유도 핸드로서 다양한 휴머노이드 로봇에 적용되어 인터랙션 지능을 크게 높입니다.", variants: ["왼손", "오른손", "양손(한 쌍)"] } },
+{ en: { name: "Dexterous Hand — Lightweight", desc: "A compact, lightweight dexterous hand made for small humanoid robots: 4 active DOF, 11 DOF in total, opening and closing in just 0.5 s, supporting lively interaction and everyday manipulation. The standard configuration has no tactile sensors. Available as left hand, right hand or a pair.", variants: ["Left hand", "Right hand", "Pair (both hands)"] },
+  ja: { name: "デクステラスハンド 軽量モデル", desc: "小型人型ロボットのために作られたコンパクトで軽量なデクステラスハンド。能動4自由度・合計11自由度、開閉はわずか0.5秒で、生き生きとしたインタラクションと日常操作に対応します。標準構成に触覚センサーは含まれません。左手、右手、または1ペアから選べます。", variants: ["左手", "右手", "両手（1ペア）"] },
+  ko: { name: "덱스터러스 핸드 경량", desc: "소형 휴머노이드 로봇을 위해 제작된 컴팩트하고 가벼운 덱스터러스 핸드. 능동 4자유도, 총 11자유도, 개폐 시간 0.5초로 생동감 있는 인터랙션과 일상 조작을 지원합니다. 표준 구성에는 촉각 센서가 포함되지 않습니다. 왼손, 오른손 또는 한 쌍 중 선택할 수 있습니다.", variants: ["왼손", "오른손", "양손(한 쌍)"] } },
+{ en: { name: "Dexterous Hand — Lightweight Tactile", desc: "Based on the Lightweight model, with fingertip and palm tactile sensors providing contact feedback: 4 active DOF, 11 DOF in total, 0.5 s opening/closing, supporting lively interaction, everyday manipulation and tactile data capture. Available as left hand, right hand or a pair.", variants: ["Left hand", "Right hand", "Pair (both hands)"] },
+  ja: { name: "デクステラスハンド 軽量触覚モデル", desc: "軽量モデルをベースに、指先と掌の触覚センサーで接触フィードバックを提供。能動4自由度・合計11自由度、0.5秒開閉で、生き生きとしたインタラクション、日常操作、触覚データ収集に対応します。左手、右手、または1ペアから選べます。", variants: ["左手", "右手", "両手（1ペア）"] },
+  ko: { name: "덱스터러스 핸드 경량 촉각", desc: "경량 모델을 기반으로 손가락 끝과 손바닥 촉각 센서를 탑재해 접촉 피드백을 제공합니다. 능동 4자유도, 총 11자유도, 0.5초 개폐로 생동감 있는 인터랙션, 일상 조작, 촉각 데이터 수집을 지원합니다. 왼손, 오른손 또는 한 쌍 중 선택할 수 있습니다.", variants: ["왼손", "오른손", "양손(한 쌍)"] } },
+{ en: { name: "Industrial Gripper", desc: "Precision and power combined: 140 N gripping force, tactile sensing and IP65 protection, integrated into a compact body under 800 g.", note: "Availability of tactile sensing and camera depends on the selected configuration." },
+  ja: { name: "産業用グリッパー", desc: "精密さとパワーを両立。140 Nの把持力、触覚センシング、IP65保護を、800 g未満のコンパクトなボディに統合しています。", note: "触覚センシングとカメラの利用可否は選択した構成によります。" },
+  ko: { name: "산업용 그리퍼", desc: "정밀함과 힘을 겸비했습니다. 140 N의 파지력, 촉각 센싱, IP65 보호를 800 g 미만의 컴팩트한 본체에 통합했습니다.", note: "촉각 센싱과 카메라의 제공 여부는 선택한 구성에 따라 달라집니다." } },
+{ en: { name: "Head-Worn Data-Capture Terminal", desc: "Head-worn multi-camera and dual wrist cameras capture in sync: recording interaction details at both workspace and wrist level, providing first-person multimodal data for embodied-AI training. Robot-free capture — no robot body occupied; capture on arrival." },
+  ja: { name: "頭部装着型データ収集ターミナル", desc: "頭部装着型マルチカメラと両手首カメラが同期収集。作業空間と手首レベルのインタラクション詳細を同時に記録し、エンボディドAI学習用の一人称マルチモーダルデータを提供します。本体不要のデータ収集で、ロボット本体を占有せず、到着してすぐ収集できます。" },
+  ko: { name: "헤드 마운트 데이터 캡처 단말", desc: "헤드 마운트 멀티 카메라와 양쪽 손목 카메라가 동기화 수집합니다. 작업 공간과 손목 수준의 인터랙션 디테일을 동시에 기록해 임보디드 AI 학습용 1인칭 멀티모달 데이터를 제공합니다. 본체 없는 데이터 수집으로 로봇 본체를 점유하지 않고, 도착 즉시 수집할 수 있습니다." } },
+{ en: { name: "Handheld Tactile Gripper", desc: "A handheld tactile gripper that directly records human grasping and interaction: synchronized video and millimeter-level trajectory tracking turn real operations into usable training data." },
+  ja: { name: "手持ち型触覚グリッパー", desc: "手持ち型触覚グリッパー。人間の把持とインタラクションを直接記録し、同期ビデオとミリメートル級の軌跡追跡で、実際の操作プロセスを利用可能な学習データに変換します。" },
+  ko: { name: "핸드헬드 촉각 그리퍼", desc: "핸드헬드 촉각 그리퍼로 인간의 파지와 인터랙션을 직접 기록합니다. 동기화된 비디오와 밀리미터급 궤적 추적으로 실제 조작 과정을 활용 가능한 학습 데이터로 변환합니다." } },
+{ en: { name: "Data Glove", desc: "A data glove combining high-precision hand motion capture with dexterous-hand teleoperation: 6 EMF sensors + 7 IMUs, with companion Windows software for visualization, calibration, recording, playback and teleoperation. The Pro version adds full-palm tactile sensing — 746 tactile points across 17 zones per hand, with tactile and gesture data time-aligned. Both versions are sold as a pair.", variants: ["Standard (pair)", "Pro (pair)"], note: "Shared values apply to both versions; “—” indicates Pro-only capabilities. *Device output <10 ms, not end-to-end teleoperation latency." },
+  ja: { name: "データグローブ", desc: "高精度の手部モーションキャプチャとデクステラスハンドのテレオペレーションを一体化したデータグローブ。6つのEMFセンサー＋7つのIMUを搭載し、付属のWindowsソフトウェアで可視化、キャリブレーション、録画、再生、テレオペレーションに対応します。Pro版は全掌触覚センシングを追加——1手あたり17ゾーン746の触覚点で、触覚とジェスチャのデータを時刻同期。両バージョンとも1ペアでの販売です。", variants: ["標準版（1ペア）", "Pro版（1ペア）"], note: "共通の数値は両バージョンに適用されます。『—』はPro版専用の能力を示します。*デバイス出力 <10 ms で、エンドツーエンドのテレオペレーション遅延ではありません。" },
+  ko: { name: "데이터 글러브", desc: "고정밀 손동작 캡처와 덱스터러스 핸드 원격 조작을 하나로 결합한 데이터 글러브. EMF 센서 6개 + IMU 7개를 탑재하고, 전용 Windows 소프트웨어로 시각화, 캘리브레이션, 녹화, 재생, 원격 조작을 지원합니다. Pro 버전은 손바닥 전체 촉각 센싱을 추가했습니다 — 손당 17개 구역 746개의 촉각 포인트로, 촉각과 제스처 데이터가 시간 정렬됩니다. 두 버전 모두 한 쌍으로 판매됩니다.", variants: ["표준 버전(한 쌍)", "Pro 버전(한 쌍)"], note: "공유 수치는 두 버전 모두에 적용되며, '—'는 Pro 버전 전용 기능을 나타냅니다. *기기 출력 <10 ms이며, 엔드투엔드 원격 조작 지연이 아닙니다." } },
+{ en: { name: "Professional Robot Rental Service", desc: "Centered on the core needs of end scenarios, we provide cost-effective, highly adaptable robot rental services: without a large upfront investment, enterprises can quickly deploy all kinds of intelligent robots to cut costs, improve efficiency and upgrade service quality. The service covers multiple industries and scenarios, with professional technical support throughout — worry-free rental and use." },
+  ja: { name: "プロフェッショナルロボットレンタルサービス", desc: "エンドシーンの中核ニーズを中心に、コストパフォーマンスと適応性に優れたロボットレンタルサービスを提供します。大きな初期投資なしに、企業は各種インテリジェントロボットを迅速に導入し、コスト削減、効率向上、サービス品質のアップグレードを実現できます。多業界・多シーンに対応し、専門の技術サポートが全程対応するので、レンタルも利用も安心です。" },
+  ko: { name: "전문 로봇 렌탈 서비스", desc: "최종 활용 현장의 핵심 요구를 중심으로, 가성비와 적응성이 뛰어난 로봇 렌탈 서비스를 제공합니다. 큰 초기 투자 없이 기업이 각종 지능형 로봇을 신속히 배치해 비용을 절감하고 효율을 높이며 서비스 품질을 업그레이드할 수 있습니다. 다양한 산업과 현장을 아우르며 전 과정 전문 기술 지원을 제공해, 렌탈도 사용도 안심할 수 있습니다." } }
+];
+function prodL(idx) {
+var p = PRODUCTS[idx];
+if (curLang === "zh") return p;
+var d = PROD_I18N[idx] && PROD_I18N[idx][curLang];
+if (!d) return p;
+var out = { name: d.name, desc: d.desc, series: p.series, img: p.img, specs: p.specs };
+if (d.note || p.note) out.note = d.note || p.note;
+if (d.variants || p.variants) out.variants = d.variants || p.variants;
+return out;
+}
+
+/* ---------- spec group names ---------- */
+var GROUP_I18N = {
+"机身、运动与动力": { en: "Body, Motion & Power", ja: "本体・運動・動力", ko: "본체·모션·동력" },
+"部署与连接": { en: "Deployment & Connectivity", ja: "導入・接続", ko: "배치 및 연결" },
+"机身、感知与操作": { en: "Body, Sensing & Manipulation", ja: "本体・センシング・操作", ko: "본체·센싱·조작" },
+"动力、部署与连接": { en: "Power, Deployment & Connectivity", ja: "動力・導入・接続", ko: "동력·배치·연결" },
+"规格参数": { en: "Specifications", ja: "仕様", ko: "사양" },
+"机身与运动": { en: "Body & Motion", ja: "本体・運動", ko: "본체 및 모션" },
+"手臂与负载": { en: "Arms & Payload", ja: "アーム・可搬重量", ko: "암 및 페이로드" },
+"算力与感知": { en: "Compute & Sensing", ja: "演算・センシング", ko: "컴퓨팅 및 센싱" },
+"动力": { en: "Power", ja: "動力", ko: "동력" },
+"搬运": { en: "Handling", ja: "搬送", ko: "핸들링" },
+"运动与动力": { en: "Motion & Power", ja: "運動・動力", ko: "모션 및 동력" },
+"整机": { en: "Overview", ja: "本体概要", ko: "전체 개요" },
+"机器人": { en: "Robot", ja: "ロボット", ko: "로봇" },
+"开发": { en: "Development", ja: "開発", ko: "개발" },
+"感知与选配": { en: "Sensing & Options", ja: "センシング・オプション", ko: "센싱 및 옵션" },
+"机身与负载": { en: "Body & Payload", ja: "本体・可搬重量", ko: "본체 및 페이로드" },
+"续航与机动": { en: "Endurance & Mobility", ja: "駆動時間・機動性", ko: "구동 시간 및 기동성" },
+"电池与续航": { en: "Battery & Endurance", ja: "バッテリー・駆動時間", ko: "배터리 및 구동 시간" },
+"机动": { en: "Mobility", ja: "機動性", ko: "기동성" },
+"防护": { en: "Protection", ja: "保護性能", ko: "보호 성능" },
+"工况": { en: "Operating Conditions", ja: "使用条件", ko: "사용 조건" },
+"底盘与导航": { en: "Chassis & Navigation", ja: "シャーシ・ナビゲーション", ko: "섀시 및 내비게이션" },
+"清洁性能": { en: "Cleaning Performance", ja: "清掃性能", ko: "청소 성능" },
+"动力与容量": { en: "Power & Capacity", ja: "動力・容量", ko: "동력 및 용량" },
+"基站": { en: "Base Station", ja: "ベースステーション", ko: "베이스 스테이션" },
+"清洁系统": { en: "Cleaning System", ja: "清掃システム", ko: "청소 시스템" },
+"感知与通行": { en: "Sensing & Access", ja: "センシング・通行", ko: "센싱 및 통행" },
+"手部": { en: "Hand", ja: "ハンド", ko: "핸드" },
+"指尖感知": { en: "Fingertip Sensing", ja: "指先センシング", ko: "손가락 끝 센싱" },
+"采集硬件": { en: "Capture Hardware", ja: "収集ハードウェア", ko: "캡처 하드웨어" },
+"运行与输出": { en: "Operation & Output", ja: "動作・出力", ko: "운영 및 출력" },
+"硬件": { en: "Hardware", ja: "ハードウェア", ko: "하드웨어" },
+"传感器": { en: "Sensors", ja: "センサー", ko: "센서" }
+};
+function groupL(g) {
+if (curLang === "zh") return g;
+var d = GROUP_I18N[g];
+return (d && d[curLang]) || g;
+}
+
+/* ---------- spec label names (values are never translated) ---------- */
+var LABEL_I18N = {
+"身高": { en: "Height", ja: "身長", ko: "신장" },
+"重量": { en: "Weight", ja: "重量", ko: "무게" },
+"瞬时功率": { en: "Peak power", ja: "瞬時出力", ko: "순간 출력" },
+"最大电流": { en: "Max. current", ja: "最大電流", ko: "최대 전류" },
+"功率重量比": { en: "Power-to-weight ratio", ja: "出力重量比", ko: "출력 대 중량비" },
+"最长续航": { en: "Max. endurance", ja: "最大駆動時間", ko: "최대 구동 시간" },
+"电池": { en: "Battery", ja: "バッテリー", ko: "배터리" },
+"换电": { en: "Battery swap", ja: "バッテリー交換", ko: "배터리 교체" },
+"机身材质": { en: "Body materials", ja: "本体素材", ko: "본체 소재" },
+"定位": { en: "Positioning", ja: "測位", ko: "위치 측정" },
+"集群控制": { en: "Fleet control", ja: "群体制御", ko: "군집 제어" },
+"网络": { en: "Network", ja: "ネットワーク", ko: "네트워크" },
+"部署": { en: "Deployment", ja: "導入", ko: "배치" },
+"包装": { en: "Packaging", ja: "梱包", ko: "포장" },
+"动作 / 角色平台": { en: "Motion / persona platform", ja: "モーション・キャラクタープラットフォーム", ko: "모션·캐릭터 플랫폼" },
+"交互": { en: "Interaction", ja: "インタラクション", ko: "인터랙션" },
+"定制": { en: "Customization", ja: "カスタマイズ", ko: "맞춤 제작" },
+"开发": { en: "Development", ja: "開発", ko: "개발" },
+"验证": { en: "Validation", ja: "検証", ko: "검증" },
+"设计使用寿命": { en: "Design service life", ja: "設計使用寿命", ko: "설계 사용 수명" },
+"宽 × 深": { en: "Width × depth", ja: "幅 × 奥行き", ko: "너비 × 깊이" },
+"算力": { en: "Compute", ja: "演算性能", ko: "연산 성능" },
+"感知": { en: "Perception", ja: "認識", ko: "인식" },
+"RGB-D 相机": { en: "RGB-D camera", ja: "RGB-Dカメラ", ko: "RGB-D 카메라" },
+"交互相机": { en: "Interaction camera", ja: "インタラクションカメラ", ko: "인터랙션 카메라" },
+"环视相机": { en: "Surround-view cameras", ja: "サラウンドビューカメラ", ko: "서라운드 뷰 카메라" },
+"手臂": { en: "Arms", ja: "アーム", ko: "암" },
+"腿部": { en: "Legs", ja: "脚部", ko: "다리" },
+"腰部": { en: "Waist", ja: "腰部", ko: "허리" },
+"灵巧手": { en: "Dexterous hand", ja: "デクステラスハンド", ko: "덱스터러스 핸드" },
+"物品搬运": { en: "Object handling", ja: "物品搬送", ko: "물품 운반" },
+"机架": { en: "Frame", ja: "フレーム", ko: "프레임" },
+"标准续航": { en: "Standard endurance", ja: "標準駆動時間", ko: "표준 구동 시간" },
+"充电": { en: "Charging", ja: "充電", ko: "충전" },
+"散热": { en: "Cooling", ja: "放熱", ko: "방열" },
+"定位精度": { en: "Positioning accuracy", ja: "測位精度", ko: "위치 측정 정밀도" },
+"运输": { en: "Transport", ja: "輸送", ko: "운송" },
+"维护": { en: "Maintenance", ja: "メンテナンス", ko: "유지보수" },
+"学习": { en: "Learning", ja: "学習", ko: "학습" },
+"安全": { en: "Safety", ja: "安全性", ko: "안전" },
+"尺寸": { en: "Dimensions", ja: "寸法", ko: "크기" },
+"净重": { en: "Net weight", ja: "正味重量", ko: "순중량" },
+"主动自由度": { en: "Active DOF", ja: "能動自由度", ko: "능동 자유도" },
+"续航": { en: "Endurance", ja: "駆動時間", ko: "구동 시간" },
+"电池容量": { en: "Battery capacity", ja: "バッテリー容量", ko: "배터리 용량" },
+"充电时间": { en: "Charging time", ja: "充電時間", ko: "충전 시간" },
+"充电时长": { en: "Charging time", ja: "充電時間", ko: "충전 시간" },
+"充电功率": { en: "Charging power", ja: "充電電力", ko: "충전 전력" },
+"充电电压": { en: "Charging voltage", ja: "充電電圧", ko: "충전 전압" },
+"工作温湿度": { en: "Operating temp. & humidity", ja: "動作温湿度", ko: "작동 온습도" },
+"存储温湿度": { en: "Storage temp. & humidity", ja: "保管温湿度", ko: "보관 온습도" },
+"防护等级": { en: "Protection rating", ja: "保護等級", ko: "보호 등급" },
+"最小通行宽度": { en: "Min. passage width", ja: "最小通行幅", ko: "최소 통행 너비" },
+"最大越障高度": { en: "Max. obstacle height", ja: "最大乗越高さ", ko: "최대 장애물 높이" },
+"最大作业坡度": { en: "Max. working slope", ja: "最大作業勾配", ko: "최대 작업 경사" },
+"感知能力": { en: "Perception", ja: "認識能力", ko: "인식 능력" },
+"语音能力": { en: "Voice capability", ja: "音声機能", ko: "음성 기능" },
+"轻载作业能力": { en: "Light-load work capability", ja: "軽負荷作業能力", ko: "경하중 작업 능력" },
+"遥操作": { en: "Teleoperation", ja: "テレオペレーション", ko: "원격 조작" },
+"扬声器": { en: "Speakers", ja: "スピーカー", ko: "스피커" },
+"舞蹈开发支持": { en: "Dance development support", ja: "ダンス開発サポート", ko: "댄스 개발 지원" },
+"组网软件支持": { en: "Networking software support", ja: "ネットワーキングソフトウェアサポート", ko: "네트워킹 소프트웨어 지원" },
+"最大移动速度": { en: "Max. travel speed", ja: "最大移動速度", ko: "최대 이동 속도" },
+"移动模式": { en: "Movement modes", ja: "移動モード", ko: "이동 모드" },
+"通信协议": { en: "Communication protocol", ja: "通信プロトコル", ko: "통신 프로토콜" },
+"通信模组": { en: "Communication module", ja: "通信モジュール", ko: "통신 모듈" },
+"基础算力板": { en: "Base compute board", ja: "基本演算ボード", ko: "기본 연산 보드" },
+"高算力板": { en: "High-performance compute board", ja: "高演算ボード", ko: "고성능 연산 보드" },
+"灵巧手抓重": { en: "Dexterous-hand grip load", ja: "デクステラスハンド把持重量", ko: "덱스터러스 핸드 파지 하중" },
+"单臂额定负载": { en: "Rated load per arm", ja: "片腕定格負荷", ko: "한쪽 암 정격 하중" },
+"末端线速度": { en: "End-effector linear speed", ja: "エンドエフェクタ線速度", ko: "엔드 이펙터 선형 속도" },
+"手臂运动空间": { en: "Arm workspace", ja: "アーム可動範囲", ko: "암 가동 범위" },
+"腿部运动空间": { en: "Leg workspace", ja: "脚部可動範囲", ko: "다리 가동 범위" },
+"头部运动空间": { en: "Head workspace", ja: "頭部可動範囲", ko: "헤드 가동 범위" },
+"底盘": { en: "Chassis", ja: "シャーシ", ko: "섀시" },
+"最大速度": { en: "Max. speed", ja: "最大速度", ko: "최대 속도" },
+"全身自由度": { en: "Whole-body DOF", ja: "全身自由度", ko: "전신 자유도" },
+"手臂力控": { en: "Arm force control", ja: "アーム力制御", ko: "암 힘 제어" },
+"单臂自由度": { en: "DOF per arm", ja: "片腕自由度", ko: "한쪽 암 자유도" },
+"末端执行器": { en: "End effector", ja: "エンドエフェクタ", ko: "엔드 이펙터" },
+"传感器": { en: "Sensors", ja: "センサー", ko: "센서" },
+"供电": { en: "Power supply", ja: "電源", ko: "전원 공급" },
+"双臂标准负载": { en: "Dual-arm standard load", ja: "双腕標準負荷", ko: "양팔 표준 하중" },
+"双臂峰值负载": { en: "Dual-arm peak load", ja: "双腕ピーク負荷", ko: "양팔 피크 하중" },
+"垂直作业范围": { en: "Vertical working range", ja: "垂直作業範囲", ko: "수직 작업 범위" },
+"底盘运动": { en: "Chassis motion", ja: "シャーシ運動", ko: "섀시 모션" },
+"最大行驶速度": { en: "Max. driving speed", ja: "最大走行速度", ko: "최대 주행 속도" },
+"补能": { en: "Energy replenishment", ja: "エネルギー補給", ko: "에너지 보충" },
+"本体自由度": { en: "Body DOF", ja: "本体自由度", ko: "본체 자유도" },
+"含灵巧手总自由度": { en: "Total DOF incl. dexterous hands", ja: "デクステラスハンド含む総自由度", ko: "덱스터러스 핸드 포함 총 자유도" },
+"最大行走速度": { en: "Max. walking speed", ja: "最大歩行速度", ko: "최대 보행 속도" },
+"末端最大负载": { en: "Max. end load", ja: "エンド最大負荷", ko: "말단 최대 하중" },
+"二次开发": { en: "Secondary development", ja: "二次開発", ko: "2차 개발" },
+"组装": { en: "Assembly", ja: "組立", ko: "조립" },
+"末端选配": { en: "End options", ja: "エンドオプション", ko: "말단 옵션" },
+"相机": { en: "Cameras", ja: "カメラ", ko: "카메라" },
+"激光雷达": { en: "LiDAR", ja: "LiDAR", ko: "라이다" },
+"主动交互": { en: "Proactive interaction", ja: "能動インタラクション", ko: "능동 인터랙션" },
+"VR 遥操作": { en: "VR teleoperation", ja: "VRテレオペレーション", ko: "VR 원격 조작" },
+"材质": { en: "Materials", ja: "素材", ko: "소재" },
+"站立尺寸（长 × 宽 × 高）": { en: "Standing dimensions (L × W × H)", ja: "起立時寸法（長さ × 幅 × 高さ）", ko: "기립 시 크기(길이 × 너비 × 높이)" },
+"卧倒尺寸（长 × 宽 × 高）": { en: "Lying dimensions (L × W × H)", ja: "伏臥時寸法（長さ × 幅 × 高さ）", ko: "누운 상태 크기(길이 × 너비 × 높이)" },
+"整机重量（含电池）": { en: "Weight incl. battery", ja: "本体重量（バッテリー含む）", ko: "본체 무게(배터리 포함)" },
+"工作温度": { en: "Operating temperature", ja: "動作温度", ko: "작동 온도" },
+"自由度": { en: "DOF", ja: "自由度", ko: "자유도" },
+"续航（工作时间）": { en: "Endurance (working time)", ja: "駆動時間（作業時間）", ko: "구동 시간(작업 시간)" },
+"续航里程": { en: "Endurance range", ja: "走行距離", ko: "주행 거리" },
+"基础算力": { en: "Base compute", ja: "基本演算性能", ko: "기본 연산 성능" },
+"最大工作功率": { en: "Max. operating power", ja: "最大動作電力", ko: "최대 작동 전력" },
+"有效负载": { en: "Payload", ja: "有効負荷", ko: "유효 페이로드" },
+"连续爬楼高度": { en: "Continuous stair-climbing height", ja: "連続階段昇降高さ", ko: "연속 계단 등반 높이" },
+"最大爬坡": { en: "Max. slope", ja: "最大登坂", ko: "최대 등판" },
+"垂直跳跃高度": { en: "Vertical jump height", ja: "垂直跳躍高さ", ko: "수직 점프 높이" },
+"执行器类型": { en: "Actuator type", ja: "アクチュエータタイプ", ko: "액추에이터 유형" },
+"最大关节扭矩": { en: "Max. joint torque", ja: "最大関節トルク", ko: "최대 관절 토크" },
+"精密关节电机（铝合金壳体）": { en: "Precision joint motors (aluminum housing)", ja: "精密関節モーター（アルミ筐体）", ko: "정밀 관절 모터(알루미늄 하우징)" },
+"关节活动范围（机身）": { en: "Joint range (body)", ja: "関節可動範囲（本体）", ko: "관절 가동 범위(본체)" },
+"关节活动范围（大腿）": { en: "Joint range (thigh)", ja: "関節可動範囲（大腿）", ko: "관절 가동 범위(허벅지)" },
+"关节活动范围（小腿）": { en: "Joint range (shank)", ja: "関節可動範囲（下腿）", ko: "관절 가동 범위(종아리)" },
+"相机视场角": { en: "Camera FOV", ja: "カメラ視野角", ko: "카메라 시야각" },
+"IMU": { en: "IMU", ja: "IMU", ko: "IMU" },
+"标准动作": { en: "Standard motions", ja: "標準動作", ko: "표준 동작" },
+"特技动作": { en: "Stunt motions", ja: "特殊動作", ko: "특수 동작" },
+"实时图传": { en: "Real-time video transmission", ja: "リアルタイム映像伝送", ko: "실시간 영상 전송" },
+"二次开发（SDK）": { en: "Secondary development (SDK)", ja: "二次開発（SDK）", ko: "2차 개발(SDK)" },
+"扩展接口": { en: "Expansion interfaces", ja: "拡張インターフェース", ko: "확장 인터페이스" },
+"电源适配器": { en: "Power adapter", ja: "電源アダプター", ko: "전원 어댑터" },
+"充电座": { en: "Charging dock", ja: "充電ドック", ko: "충전 도크" },
+"遥控器": { en: "Remote controller", ja: "リモコン", ko: "리모컨" },
+"保修期": { en: "Warranty", ja: "保証期間", ko: "보증 기간" },
+"电池模组": { en: "Battery module", ja: "バッテリーモジュール", ko: "배터리 모듈" },
+"通信": { en: "Communication", ja: "通信", ko: "통신" },
+"目标跟踪": { en: "Target tracking", ja: "目標追跡", ko: "목표 추적" },
+"额定负载": { en: "Rated load", ja: "定格負荷", ko: "정격 하중" },
+"负载续航": { en: "Endurance under load", ja: "負荷時駆動時間", ko: "부하 시 구동 시간" },
+"里程": { en: "Range", ja: "走行距離", ko: "주행 거리" },
+"连续爬楼台阶高度": { en: "Continuous stair step height", ja: "連続階段段差高さ", ko: "연속 계단 단 높이" },
+"跳跃越障高度": { en: "Jump obstacle height", ja: "ジャンプ乗越高さ", ko: "점프 장애물 높이" },
+"电机峰值扭矩": { en: "Motor peak torque", ja: "モーターピークトルク", ko: "모터 피크 토크" },
+"最长续航 / 里程（空载）": { en: "Max. endurance / range (unloaded)", ja: "最大駆動時間・距離（無負荷）", ko: "최대 구동 시간·거리(무부하)" },
+"最长续航 / 里程（满载）": { en: "Max. endurance / range (full load)", ja: "最大駆動時間・距離（満負荷）", ko: "최대 구동 시간·거리(만재)" },
+"最大爬坡角": { en: "Max. slope angle", ja: "最大登坂角", ko: "최대 등판각" },
+"重量（含电池）": { en: "Weight (incl. battery)", ja: "重量（バッテリー含む）", ko: "무게(배터리 포함)" },
+"续航（50 kg 负载）": { en: "Endurance (50 kg load)", ja: "駆動時間（50 kg負荷）", ko: "구동 시간(50 kg 부하)" },
+"续航（空载）": { en: "Endurance (unloaded)", ja: "駆動時間（無負荷）", ko: "구동 시간(무부하)" },
+"实验室最高速度": { en: "Lab max. speed", ja: "ラボ最高速度", ko: "실험실 최고 속도" },
+"软件限速行驶速度": { en: "Software-limited driving speed", ja: "ソフトウェア制限走行速度", ko: "소프트웨어 제한 주행 속도" },
+"行驶速度": { en: "Driving speed", ja: "走行速度", ko: "주행 속도" },
+"爬坡能力": { en: "Slope capability", ja: "登坂能力", ko: "등판 능력" },
+"越障高度": { en: "Obstacle clearance", ja: "乗越高さ", ko: "장애물 통과 높이" },
+"最小净空高度": { en: "Min. clearance height", ja: "最小クリアランス高さ", ko: "최소 여유 높이" },
+"工作噪声": { en: "Operating noise", ja: "動作騒音", ko: "작동 소음" },
+"清洁效率": { en: "Cleaning efficiency", ja: "清掃効率", ko: "청소 효율" },
+"垃圾回收率": { en: "Debris recovery rate", ja: "ゴミ回収率", ko: "쓰레기 회수율" },
+"洗地宽度": { en: "Scrubbing width", ja: "洗浄幅", ko: "세척 너비" },
+"清洁宽度": { en: "Cleaning width", ja: "清掃幅", ko: "청소 너비" },
+"沿边清洁距离": { en: "Edge-cleaning distance", ja: "壁際清掃距離", ko: "벽면 청소 거리" },
+"洗地续航": { en: "Scrubbing endurance", ja: "洗浄駆動時間", ko: "세척 구동 시간" },
+"尘盒": { en: "Dust box", ja: "ダストボックス", ko: "먼지통" },
+"清水 / 污水箱": { en: "Clean / dirty water tanks", ja: "清水・汚水タンク", ko: "청수·오수 탱크" },
+"最大功率": { en: "Max. power", ja: "最大電力", ko: "최대 전력" },
+"额定输入": { en: "Rated input", ja: "定格入力", ko: "정격 입력" },
+"自动化": { en: "Automation", ja: "自動化", ko: "자동화" },
+"最小通道宽度": { en: "Min. aisle width", ja: "最小通路幅", ko: "최소 통로 너비" },
+"转弯半径": { en: "Turning radius", ja: "回転半径", ko: "회전 반경" },
+"污水箱自清洁": { en: "Sewage-tank self-cleaning", ja: "汚水タンクセルフクリーニング", ko: "오수 탱크 자가 청소" },
+"边刷清洁宽度": { en: "Side-brush cleaning width", ja: "サイドブラシ清掃幅", ko: "사이드 브러시 청소 너비" },
+"刮水器宽度": { en: "Squeegee width", ja: "スクイージー幅", ko: "스퀴지 너비" },
+"下压力": { en: "Down pressure", ja: "下圧力", ko: "하향 압력" },
+"水箱": { en: "Water tank", ja: "水タンク", ko: "물탱크" },
+"清水补给速率": { en: "Clean-water refill rate", ja: "清水補給速度", ko: "청수 보급 속도" },
+"污水排放速率": { en: "Sewage discharge rate", ja: "汚水排出速度", ko: "오수 배출 속도" },
+"清洁功能": { en: "Cleaning functions", ja: "清掃機能", ko: "청소 기능" },
+"滚刷": { en: "Roller brushes", ja: "ローラーブラシ", ko: "롤러 브러시" },
+"对地压力": { en: "Ground pressure", ja: "対地圧力", ko: "지면 압력" },
+"喷水速率": { en: "Water spray rate", ja: "噴水速度", ko: "분수 속도" },
+"刮水器": { en: "Squeegee", ja: "スクイージー", ko: "스퀴지" },
+"探测": { en: "Detection", ja: "検知", ko: "탐지" },
+"沿边 / 定点清洁": { en: "Edge / spot cleaning", ja: "壁際・スポット清掃", ko: "벽면·지점 청소" },
+"门禁与电梯联动": { en: "Access & elevator integration", ja: "入退室・エレベーター連携", ko: "출입·엘리베이터 연동" },
+"功能": { en: "Functions", ja: "機能", ko: "기능" },
+"重复定位精度": { en: "Repeat positioning accuracy", ja: "繰り返し位置決め精度", ko: "반복 위치 정밀도" },
+"抓取负载": { en: "Grip load", ja: "把持負荷", ko: "파지 하중" },
+"典型开合响应时间": { en: "Typical open/close response time", ja: "標準開閉応答時間", ko: "일반적인 개폐 응답 시간" },
+"兼容性": { en: "Compatibility", ja: "互換性", ko: "호환성" },
+"方式": { en: "Method", ja: "方式", ko: "방식" },
+"力测量范围": { en: "Force measurement range", ja: "力測定範囲", ko: "힘 측정 범위" },
+"典型力分辨率": { en: "Typical force resolution", ja: "標準力分解能", ko: "일반적인 힘 분해능" },
+"空间分辨率": { en: "Spatial resolution", ja: "空間分解能", ko: "공간 분해능" },
+"形变场测量精度": { en: "Deformation-field measurement accuracy", ja: "変形場測定精度", ko: "변형장 측정 정밀도" },
+"感知密度": { en: "Sensing density", ja: "センシング密度", ko: "센싱 밀도" },
+"总自由度": { en: "Total DOF", ja: "総自由度", ko: "총 자유도" },
+"传动": { en: "Transmission", ja: "伝達機構", ko: "전달 방식" },
+"驱动方式": { en: "Drive method", ja: "駆動方式", ko: "구동 방식" },
+"关节角度": { en: "Joint angles", ja: "関節角度", ko: "관절 각도" },
+"最小闭合时间（典型）": { en: "Min. closing time (typical)", ja: "最小閉合時間（標準）", ko: "최소 닫힘 시간(일반)" },
+"最小抓握直径": { en: "Min. grip diameter", ja: "最小把持径", ko: "최소 파지 직경" },
+"手指复位精度（典型）": { en: "Finger reset accuracy (typical)", ja: "指リセット精度（標準）", ko: "손가락 리셋 정밀도(일반)" },
+"最大指尖力（典型）": { en: "Max. fingertip force (typical)", ja: "最大指先力（標準）", ko: "최대 손가락 끝 힘(일반)" },
+"工作电压": { en: "Operating voltage", ja: "動作電圧", ko: "작동 전압" },
+"待机电流": { en: "Standby current", ja: "待機電流", ko: "대기 전류" },
+"通信接口": { en: "Communication interface", ja: "通信インターフェース", ko: "통신 인터페이스" },
+"抓取负载（刚性圆物 Ø5 cm，掌心向上）": { en: "Grip load (rigid round object Ø5 cm, palm up)", ja: "把持負荷（剛性円形物 Ø5 cm、掌上向き）", ko: "파지 하중(강성 원형 물체 Ø5 cm, 손바닥 위)" },
+"抓取负载（刚性圆物 Ø5 cm，掌心侧向）": { en: "Grip load (rigid round object Ø5 cm, palm sideways)", ja: "把持負荷（剛性円形物 Ø5 cm、掌横向き）", ko: "파지 하중(강성 원형 물체 Ø5 cm, 손바닥 옆)" },
+"传感器阵列": { en: "Sensor array", ja: "センサーアレイ", ko: "센서 어레이" },
+"触觉阵列力分辨率": { en: "Tactile array force resolution", ja: "触覚アレイ力分解能", ko: "촉각 어레이 힘 분해능" },
+"感知范围": { en: "Sensing range", ja: "センシング範囲", ko: "센싱 범위" },
+"最大允许力（无损）": { en: "Max. allowable force (no damage)", ja: "最大許容力（無損傷）", ko: "최대 허용 힘(무손상)" },
+"系统支持": { en: "System support", ja: "システム対応", ko: "시스템 지원" },
+"通信速率": { en: "Communication rate", ja: "通信速度", ko: "통신 속도" },
+"数据包大小": { en: "Packet size", ja: "パケットサイズ", ko: "패킷 크기" },
+"反馈参数": { en: "Feedback parameters", ja: "フィードバックパラメータ", ko: "피드백 파라미터" },
+"控制模式": { en: "Control modes", ja: "制御モード", ko: "제어 모드" },
+"开合时间": { en: "Open/close time", ja: "開閉時間", ko: "개폐 시간" },
+"垂直抓取": { en: "Vertical grip", ja: "垂直把持", ko: "수직 파지" },
+"最大指尖力": { en: "Max. fingertip force", ja: "最大指先力", ko: "최대 손가락 끝 힘" },
+"触觉感知（可选）": { en: "Tactile sensing (optional)", ja: "触覚センシング（オプション）", ko: "촉각 센싱(옵션)" },
+"触觉感知": { en: "Tactile sensing", ja: "触覚センシング", ko: "촉각 센싱" },
+"开发支持": { en: "Development support", ja: "開発サポート", ko: "개발 지원" },
+"适配机身高度": { en: "Compatible body height", ja: "対応本体高さ", ko: "호환 본체 높이" },
+"跌落测试": { en: "Drop test", ja: "落下テスト", ko: "낙하 테스트" },
+"最大夹持力": { en: "Max. clamping force", ja: "最大把持力", ko: "최대 파지력" },
+"负载": { en: "Load", ja: "負荷", ko: "하중" },
+"最大行程": { en: "Max. stroke", ja: "最大ストローク", ko: "최대 스트로크" },
+"接口": { en: "Interfaces", ja: "インターフェース", ko: "인터페이스" },
+"使用寿命": { en: "Service life", ja: "耐用年数", ko: "사용 수명" },
+"兼容 / 选配": { en: "Compatibility / options", ja: "互換性・オプション", ko: "호환성·옵션" },
+"头部相机": { en: "Head cameras", ja: "頭部カメラ", ko: "헤드 카메라" },
+"腕部相机": { en: "Wrist cameras", ja: "手首カメラ", ko: "손목 카메라" },
+"头部鱼眼视场": { en: "Head fisheye FOV", ja: "頭部魚眼視野", ko: "헤드 어안 시야" },
+"头部双目视场": { en: "Head stereo FOV", ja: "頭部ステレオ視野", ko: "헤드 스테레오 시야" },
+"腕部广角视场": { en: "Wrist wide-angle FOV", ja: "手首広角視野", ko: "손목 광각 시야" },
+"分辨率与帧率": { en: "Resolution & frame rate", ja: "解像度・フレームレート", ko: "해상도 및 프레임 속도" },
+"快门": { en: "Shutter", ja: "シャッター", ko: "셔터" },
+"连接": { en: "Connectivity", ja: "接続", ko: "연결" },
+"同步": { en: "Synchronization", ja: "同期", ko: "동기화" },
+"存储": { en: "Storage", ja: "ストレージ", ko: "스토리지" },
+"数据流": { en: "Data streams", ja: "データストリーム", ko: "데이터 스트림" },
+"夹爪": { en: "Gripper", ja: "グリッパー", ko: "그리퍼" },
+"无线时间同步": { en: "Wireless time sync", ja: "ワイヤレス時刻同期", ko: "무선 시간 동기화" },
+"轨迹精度": { en: "Trajectory accuracy", ja: "軌跡精度", ko: "궤적 정밀도" },
+"鱼眼视场": { en: "Fisheye FOV", ja: "魚眼視野", ko: "어안 시야" },
+"双目视场": { en: "Stereo FOV", ja: "ステレオ視野", ko: "스테레오 시야" },
+"触觉阵列空间分辨率": { en: "Tactile array spatial resolution", ja: "触覚アレイ空間分解能", ko: "촉각 어레이 공간 분해능" },
+"传感": { en: "Sensing", ja: "センシング", ko: "센싱" },
+"位置精度": { en: "Position accuracy", ja: "位置精度", ko: "위치 정밀도" },
+"姿态精度": { en: "Attitude accuracy", ja: "姿勢精度", ko: "자세 정밀도" },
+"抗干扰": { en: "Interference resistance", ja: "耐干渉性", ko: "간섭 내성" },
+"手部解算输出": { en: "Hand solution output", ja: "手部ソリューション出力", ko: "손 솔루션 출력" },
+"运动传感器输出率": { en: "Motion sensor output rate", ja: "モーションセンサー出力レート", ko: "모션 센서 출력 속도" },
+"动作到数据延迟": { en: "Motion-to-data latency", ja: "動作からデータまでの遅延", ko: "동작-데이터 지연" },
+"全掌触觉": { en: "Full-palm tactile", ja: "全掌触覚", ko: "손바닥 전체 촉각" },
+"触觉输出率": { en: "Tactile output rate", ja: "触覚出力レート", ko: "촉각 출력 속도" },
+"力范围": { en: "Force range", ja: "力範囲", ko: "힘 범위" },
+"力分辨率": { en: "Force resolution", ja: "力分解能", ko: "힘 분해능" },
+"重量（含线缆）": { en: "Weight (incl. cable)", ja: "重量（ケーブル含む）", ko: "무게(케이블 포함)" },
+"标定时间": { en: "Calibration time", ja: "キャリブレーション時間", ko: "캘리브레이션 시간" },
+"遥操作兼容": { en: "Teleoperation compatibility", ja: "テレオペレーション互換性", ko: "원격 조작 호환성" },
+"尺码": { en: "Size", ja: "サイズ", ko: "사이즈" }
+};
+function labelL(k) {
+if (curLang === "zh") return k;
+var d = LABEL_I18N[k];
+return (d && d[curLang]) || k;
+}
+
+/* ---------- mailto builders (generated in the current UI language) ---------- */
+function tt(key) { return T[curLang][key]; }
+function fill(tpl, name) { return tpl.split("{name}").join(name); }
+function mailHref(idx) {
+var t = T[curLang];
+var name = prodL(idx).name;
+var body = fill(t.m_hello, name) + "\n\n" + t.m_spec + "\n" + t.m_qty + "\n" + t.m_scene + "\n" + t.m_delivery + "\n\n" + t.m_contact + "\n";
+return "mailto:" + MAIL + "?subject=" + encodeURIComponent(fill(t.m_subject, name)) + "&body=" + encodeURIComponent(body);
+}
+function homeHref() { return "../" + (curLang === "zh" ? "" : "?lang=" + curLang); }
+
+/* ---------- rendering ---------- */
+var postersEl = document.getElementById("posters");
+var chipsEl = document.getElementById("chips");
+var grid = document.getElementById("grid");
+var countEl = document.getElementById("catalog-count");
+var emptyEl = document.getElementById("empty-note");
+
+function renderPosters() {
+postersEl.innerHTML = "";
+SERIES.forEach(function (s0) {
+var s = seriesL(s0);
+var b = document.createElement("button");
+b.className = "poster";
+b.type = "button";
+b.setAttribute("aria-label", fill(tt("poster_aria"), s.name));
+b.innerHTML = '<img src="' + s.img + '" alt="' + s.alt + '" loading="lazy" />' +
+'<span class="p-veil"></span>' +
+'<span class="p-copy"><span class="p-name">' + s.name + "</span>" +
+'<p class="p-sub">' + s.sub + " — " + s.desc + '</p>' +
+'<span class="p-go">' + tt("poster_go") + "</span></span>";
+b.addEventListener("click", function () { setFilter(s0.id, true); });
+postersEl.appendChild(b);
+});
+}
+function filterList() {
+var list = [{ id: "all", name: tt("filter_all") }];
+SERIES.forEach(function (s0) { list.push({ id: s0.id, name: seriesL(s0).name }); });
+list.push({ id: "service", name: tt("filter_service") });
+return list;
+}
+function renderChips() {
+chipsEl.innerHTML = "";
+filterList().forEach(function (f) {
+var c = document.createElement("button");
+c.className = "chip";
+c.type = "button";
+c.textContent = f.name;
+c.dataset.filter = f.id;
+c.setAttribute("aria-pressed", f.id === curFilter ? "true" : "false");
+c.addEventListener("click", function () { setFilter(f.id, false); });
+chipsEl.appendChild(c);
+});
+}
+function renderGrid() {
+grid.innerHTML = "";
+PRODUCTS.forEach(function (p0, idx) {
+var p = prodL(idx);
+var card = document.createElement("article");
+card.className = "card";
+card.dataset.series = p0.series;
+card.innerHTML =
+'<div class="thumb"><img src="' + p0.img + '" alt="' + p.name + tt("alt_suffix") + '" loading="lazy" />' +
+'<span class="tag">' + seriesName(p0.series) + "</span></div>" +
+'<div class="body"><h3>' + p.name + '</h3><p class="desc">' + p.desc + "</p>" +
+'<div class="actions"><a class="btn btn-accent" href="' + mailHref(idx) + '">' + tt("card_order") + "</a>" +
+'<button class="detail-btn" type="button">' + tt("card_detail") + "</button></div></div>";
+card.querySelector(".detail-btn").addEventListener("click", function () { openDialog(idx); });
+grid.appendChild(card);
+});
+}
+function setFilter(id, scroll) {
+curFilter = id;
+var chips = chipsEl.querySelectorAll(".chip");
+chips.forEach(function (c) { c.setAttribute("aria-pressed", c.dataset.filter === id ? "true" : "false"); });
+var shown = 0;
+grid.querySelectorAll(".card").forEach(function (card) {
+var ok = id === "all" || card.dataset.series === id;
+card.style.display = ok ? "" : "none";
+if (ok) shown++;
+});
+countEl.textContent = tt("count_fmt").split("{n}").join(shown);
+emptyEl.style.display = shown ? "none" : "block";
+if (scroll) document.getElementById("catalog").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* ---------- product dialog ---------- */
+var dlg = document.getElementById("product-dialog");
+function fillDialog(idx) {
+var p0 = PRODUCTS[idx];
+var p = prodL(idx);
+var img = document.getElementById("dlg-img");
+img.src = p0.img; img.alt = p.name + tt("alt_suffix");
+document.getElementById("dlg-tag").textContent = seriesName(p0.series);
+document.getElementById("dlg-name").textContent = p.name;
+document.getElementById("dlg-desc").textContent = p.desc;
+var rows = '<tr class="spec-group"><td colspan="2">' + tt("dlg_order_how") + "</td></tr>";
+if (p.variants) {
+rows += "<tr><th>" + tt("dlg_variants") + "</th><td>" + p.variants.join(" / ") + "</td></tr>";
+}
+rows += "<tr><th>" + tt("dlg_order_how") + "</th><td>" + tt("dlg_order_val") + "</td></tr>";
+if (p0.specs) {
+p0.specs.forEach(function (g) {
+rows += '<tr class="spec-group"><td colspan="2">' + groupL(g[0]) + "</td></tr>";
+g[1].forEach(function (kv) { rows += "<tr><th>" + labelL(kv[0]) + "</th><td>" + kv[1] + "</td></tr>"; });
+});
+}
+document.getElementById("dlg-table").innerHTML = rows;
+var noteEl = document.getElementById("dlg-note");
+if (p.note) { noteEl.textContent = p.note; noteEl.hidden = false; } else { noteEl.hidden = true; }
+document.getElementById("dlg-mail").setAttribute("href", mailHref(idx));
+}
+function openDialog(idx) {
+curDlgIdx = idx;
+fillDialog(idx);
+if (typeof dlg.showModal === "function") dlg.showModal();
+}
+document.getElementById("dlg-close").addEventListener("click", function () { dlg.close(); });
+document.getElementById("dlg-back").addEventListener("click", function () { dlg.close(); });
+dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener("close", function () { curDlgIdx = -1; });
+
+/* ---------- inquiry form ---------- */
+var sel = document.getElementById("f-product");
+function buildFormOptions() {
+var prev = sel.selectedIndex;
+sel.innerHTML = "";
+PRODUCTS.forEach(function (p0, idx) {
+var o = document.createElement("option");
+o.value = String(idx);
+o.textContent = prodL(idx).name + (curLang === "zh" ? "（" + seriesName(p0.series) + "）" : " (" + seriesName(p0.series) + ")");
+sel.appendChild(o);
+});
+if (prev >= 0 && prev < PRODUCTS.length) sel.selectedIndex = prev;
+}
+document.getElementById("inq-form").addEventListener("submit", function (e) {
+e.preventDefault();
+var t = T[curLang];
+var idx = parseInt(sel.value, 10) || 0;
+var product = prodL(idx).name;
+var lines = [t.fm_intro, ""];
+lines.push(t.fm_product + product);
+var name = document.getElementById("f-name").value.trim();
+var company = document.getElementById("f-company").value.trim();
+var qty = document.getElementById("f-qty").value.trim();
+var scene = document.getElementById("f-scene").value.trim();
+var msg = document.getElementById("f-msg").value.trim();
+if (name) lines.push(t.fm_name + name);
+if (company) lines.push(t.fm_company + company);
+if (qty) lines.push(t.fm_qty + qty);
+if (scene) lines.push(t.fm_scene + scene);
+if (msg) { lines.push("", t.fm_msg, msg); }
+lines.push("", t.fm_closing);
+window.location.href = "mailto:" + MAIL +
+"?subject=" + encodeURIComponent(fill(t.m_subject, product)) +
+"&body=" + encodeURIComponent(lines.join("\n"));
+});
+
+/* ---------- language switching ---------- */
+function setLang(lang, pushUrl) {
+if (!T[lang]) lang = "zh";
+curLang = lang;
+var d = T[lang];
+document.documentElement.lang = LANG_ATTR[lang];
+document.title = d.doc_title;
+var meta = document.querySelector('meta[name="description"]');
+if (meta) meta.setAttribute("content", d.meta_desc);
+document.querySelectorAll("[data-i18n]").forEach(function (el) {
+var k = el.getAttribute("data-i18n");
+if (d[k] != null) el.textContent = d[k];
+});
+document.querySelectorAll("[data-i18n-ph]").forEach(function (el) {
+var k = el.getAttribute("data-i18n-ph");
+if (d[k] != null) el.setAttribute("placeholder", d[k]);
+});
+document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+var k = el.getAttribute("data-i18n-aria");
+if (d[k] != null) el.setAttribute("aria-label", d[k]);
+});
+document.querySelectorAll(".lang-switch button").forEach(function (b) {
+b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+});
+document.querySelectorAll(".home-link").forEach(function (a) { a.setAttribute("href", homeHref()); });
+document.getElementById("head-cta").setAttribute("href", "mailto:" + MAIL + "?subject=" + encodeURIComponent(d.cta_subject));
+document.getElementById("hero-img").setAttribute("alt", d.hero_alt);
+document.getElementById("rental-img").setAttribute("alt", d.rental_alt);
+document.querySelectorAll("[data-mail]").forEach(function (a) {
+a.setAttribute("href", mailHref(parseInt(a.getAttribute("data-product-idx"), 10) || 0));
+});
+renderPosters();
+renderChips();
+renderGrid();
+setFilter(curFilter, false);
+buildFormOptions();
+if (curDlgIdx >= 0 && dlg.open) fillDialog(curDlgIdx);
+if (pushUrl) {
+try {
+var url = window.location.pathname + (lang === "zh" ? "" : "?lang=" + lang) + window.location.hash;
+window.history.replaceState(null, "", url);
+} catch (err) { /* URL update is best-effort */ }
+}
+}
+document.querySelectorAll(".lang-switch button").forEach(function (b) {
+b.addEventListener("click", function () { setLang(b.getAttribute("data-lang"), true); });
+});
+
+/* init: ?lang=en|ja|ko opens directly in that language (kept when arriving from the main site) */
+var initLang = "zh";
+try {
+var q = new URLSearchParams(window.location.search).get("lang");
+if (q && T[q]) initLang = q;
+} catch (err) { /* default zh */ }
+setLang(initLang, false);
+</script>
+</body>
+</html>
