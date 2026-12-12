@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.maibotics.com/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.maibotics.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maibotics.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.maibotics.com/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.maibotics.com/?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maibotics.com/"/>
+  </url>
+  <url>
+    <loc>https://www.maibotics.com/?lang=en</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.maibotics.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maibotics.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.maibotics.com/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.maibotics.com/?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maibotics.com/"/>
+  </url>
+  <url>
+    <loc>https://www.maibotics.com/?lang=ja</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.maibotics.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maibotics.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.maibotics.com/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.maibotics.com/?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maibotics.com/"/>
+  </url>
+  <url>
+    <loc>https://www.maibotics.com/?lang=ko</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.maibotics.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.maibotics.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.maibotics.com/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.maibotics.com/?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.maibotics.com/"/>
+  </url>
+  <url>
+    <loc>https://www.maibotics.com/shop/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.maibotics.com/assets/pages/service-humanoid-custom.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.maibotics.com/assets/pages/service-qdd-modules.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.maibotics.com/assets/pages/service-capture-rig.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.maibotics.com/assets/pages/service-data-collection.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.maibotics.com/assets/pages/service-physical-ai.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.maibotics.com/assets/pages/service-global-expansion.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.maibotics.com/assets/pages/service-dexterous-hand.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.maibotics.com/assets/pages/market-japan.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.maibotics.com/assets/pages/market-korea.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.maibotics.com/assets/pages/market-europe.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.maibotics.com/assets/pages/market-united-states.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.maibotics.com/assets/pages/insight-humanoid-scaling.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.maibotics.com/assets/pages/insight-qdd-selection.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.maibotics.com/assets/pages/insight-robot-free-capture.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.maibotics.com/assets/pages/insight-vla-world-models.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>
