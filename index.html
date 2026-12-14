@@ -1009,7 +1009,7 @@
       };
       var LANG_ATTR = { zh:"zh-CN", en:"en", ja:"ja", ko:"ko" };
       function setLang(lang){
-        var d = I18N[lang]; if(!d) return;
+        var d = I18N[lang]; if(!d) return; try { localStorage.setItem("mb_lang", lang); } catch (e) {}
         document.documentElement.lang = LANG_ATTR[lang];
         document.title = d.doc_title;
         var els = document.querySelectorAll("[data-i18n]");
@@ -1027,7 +1027,8 @@
       }
       var qLang = null;
       try { qLang = new URLSearchParams(window.location.search).get("lang"); } catch (e) { qLang = null; }
-      if (qLang && I18N[qLang]) setLang(qLang);
+      var savedLang = null; try { savedLang = localStorage.getItem("mb_lang"); } catch (e) { savedLang = null; }
+      if (qLang && I18N[qLang]) setLang(qLang); else if (savedLang && I18N[savedLang]) setLang(savedLang);
 
       /* hero carousel */
       var slides = document.querySelectorAll("[data-slide]");
