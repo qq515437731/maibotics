@@ -170,7 +170,7 @@ footer{border-top:1px solid var(--line);background:#000}
   var LANG_ATTR = { zh:"zh-CN", en:"en", ja:"ja", ko:"ko" };
   var cur = "zh";
   function setLang(lang){
-    var d = I18N[lang]; if(!d) return; cur = lang;
+    var d = I18N[lang]; if(!d) return; try { localStorage.setItem("mb_lang", lang); } catch (e) {} cur = lang;
     document.documentElement.lang = LANG_ATTR[lang];
     if (d[TITLE_KEY] != null && d.title_suffix != null) document.title = d[TITLE_KEY] + d.title_suffix;
     var els = document.querySelectorAll("[data-i18n]");
@@ -196,7 +196,8 @@ footer{border-top:1px solid var(--line);background:#000}
   }
   var q = null;
   try { q = new URLSearchParams(window.location.search).get("lang"); } catch (e) { q = null; }
-  setLang(q && I18N[q] ? q : "zh");
+  var savedLang = null; try { savedLang = localStorage.getItem("mb_lang"); } catch (e) { savedLang = null; }
+  setLang(q && I18N[q] ? q : (savedLang && I18N[savedLang] ? savedLang : "zh"));
 })();
 </script>
 </body>
