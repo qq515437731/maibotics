@@ -1443,7 +1443,7 @@ window.location.href = "mailto:" + MAIL +
 /* ---------- language switching ---------- */
 function setLang(lang, pushUrl) {
 if (!T[lang]) lang = "zh";
-curLang = lang;
+curLang = lang; try { localStorage.setItem("mb_lang", lang); } catch (e) {}
 var d = T[lang];
 document.documentElement.lang = LANG_ATTR[lang];
 document.title = d.doc_title;
@@ -1492,7 +1492,8 @@ b.addEventListener("click", function () { setLang(b.getAttribute("data-lang"), t
 var initLang = "zh";
 try {
 var q = new URLSearchParams(window.location.search).get("lang");
-if (q && T[q]) initLang = q;
+var savedLang = null; try { savedLang = localStorage.getItem("mb_lang"); } catch (e) { savedLang = null; }
+if (q && T[q]) initLang = q; else if (savedLang && T[savedLang]) initLang = savedLang;
 } catch (err) { /* default zh */ }
 setLang(initLang, false);
 </script>
